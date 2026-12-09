@@ -631,8 +631,18 @@
 
     .section-header p {
       color: var(--muted);
-      max-width: 540px;
+      max-width: 600px;
       font-size: 0.95rem;
+    }
+
+    .catalog-counter {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--forest);
+      background: var(--linen);
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
     }
 
     /* Filter & Search Bar */
@@ -1524,7 +1534,7 @@
           Escolha o peso ideal (100g, 250g, 500g ou 1kg), calcule o frete na hora pelo seu CEP e finalize com segurança via PagBank / PagSeguro ou atendimento direto com a Cintia Costa.
         </p>
         <div class="hero-cta">
-          <a href="#catalogo" class="btn-primary">Ver Produtos Disponíveis</a>
+          <a href="#catalogo" class="btn-primary">Ver 44 Produtos Disponíveis</a>
           <a href="https://wa.me/5511981986921?text=Ol%C3%A1%20Cintia!%20Vim%20pelo%20site%20do%20Emp%C3%B3rio%20S%C3%A3o%20Joaquim%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida." target="_blank" rel="noopener" class="btn-secondary">
             Falar no WhatsApp
           </a>
@@ -1575,14 +1585,18 @@
   <main class="section" id="catalogo">
     <div class="section-header">
       <div>
-        <h2>Nossos Produtos Naturais</h2>
-        <p>Selecione a gramatura desejada em cada item. Produtos embalados com higiene e identificação do código de lote.</p>
+        <h2>Nossos Produtos Naturais & Temperos</h2>
+        <p>Selecione a gramatura desejada em cada item. Produtos embalados na hora com identificação do código de prateleira.</p>
       </div>
+      <span class="catalog-counter" id="catalogCounter">Exibindo 44 produtos</span>
     </div>
 
     <div class="controls-bar">
       <div class="filter-pills" id="categoryFilters">
-        <button class="pill active" data-cat="todos">Todos os Itens</button>
+        <button class="pill active" data-cat="todos">Todos (44)</button>
+        <button class="pill" data-cat="temperos">Temperos & Misturas</button>
+        <button class="pill" data-cat="especiarias">Especiarias & Pimentas</button>
+        <button class="pill" data-cat="desidratados">Alho, Cebola & Pimentões</button>
         <button class="pill" data-cat="sementes">Sementes</button>
         <button class="pill" data-cat="farinhas">Farinhas</button>
         <button class="pill" data-cat="graos">Grãos & Mix</button>
@@ -1593,7 +1607,7 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
         </svg>
-        <input type="text" id="searchInput" placeholder="Buscar por chia, quinoa, girassol, código..." />
+        <input type="text" id="searchInput" placeholder="Buscar por páprica, chimichurri, chia, código..." />
       </div>
     </div>
 
@@ -1780,6 +1794,7 @@
         code: "101",
         name: "Semente de Abóbora Sem Casca",
         category: "sementes",
+        catLabel: "Semente Natural",
         price100g: 15.00,
         oldPrice100g: null,
         promo: false,
@@ -1792,6 +1807,7 @@
         code: "129",
         name: "Semente de Chia",
         category: "sementes",
+        catLabel: "Semente Natural",
         price100g: 9.00,
         oldPrice100g: null,
         promo: false,
@@ -1804,6 +1820,7 @@
         code: "12",
         name: "Farinha de Chia",
         category: "farinhas",
+        catLabel: "Farinha Funcional",
         price100g: 3.00,
         oldPrice100g: 5.00,
         promo: true,
@@ -1816,6 +1833,7 @@
         code: "34",
         name: "Linhaça Dourada",
         category: "sementes",
+        catLabel: "Semente Natural",
         price100g: 5.00,
         oldPrice100g: null,
         promo: false,
@@ -1828,6 +1846,7 @@
         code: "271",
         name: "Pepita de Girassol",
         category: "sementes",
+        catLabel: "Semente Natural",
         price100g: 5.00,
         oldPrice100g: null,
         promo: false,
@@ -1840,6 +1859,7 @@
         code: "259",
         name: "Mix de Gergelim (Branco e Preto)",
         category: "graos",
+        catLabel: "Grãos & Mix",
         price100g: 7.00,
         oldPrice100g: null,
         promo: false,
@@ -1852,6 +1872,7 @@
         code: "251",
         name: "Gergelim Preto",
         category: "sementes",
+        catLabel: "Semente Natural",
         price100g: 7.00,
         oldPrice100g: null,
         promo: false,
@@ -1864,12 +1885,481 @@
         code: "351",
         name: "Mix de Quinoa Tricolor",
         category: "graos",
+        catLabel: "Grãos & Mix",
         price100g: 6.50,
         oldPrice100g: null,
         promo: false,
         image: "imagens/mix-quinoa.jpg",
         bowlStyle: "quinoa-mix",
         description: "Grãos de quinoa branca, vermelha e preta. Proteína completa e preparo rápido para refeições leves."
+      },
+      {
+        id: "coloral-penina",
+        code: "93",
+        name: "Coloral Penina",
+        category: "especiarias",
+        catLabel: "Especiaria & Corante Natural",
+        price100g: 6.00,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/coloral-penina.jpg",
+        bowlStyle: "paprika-bright",
+        description: "Colorífico tradicional de urucum para dar cor vibrante e sabor suave a molhos, carnes, arroz e ensopados."
+      },
+      {
+        id: "pimenta-calabresa",
+        code: "102",
+        name: "Pimenta Calabresa em Flocos",
+        category: "especiarias",
+        catLabel: "Especiarias & Pimentas",
+        price100g: 10.00,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/pimenta-calabresa.jpg",
+        bowlStyle: "chili-flakes",
+        description: "Flocos desidratados de pimenta vermelha com sementes, picância marcante para pizzas, molhos e linguiças."
+      },
+      {
+        id: "fumaca-em-po",
+        code: "230",
+        name: "Fumaça em Pó",
+        category: "especiarias",
+        catLabel: "Especiarias & Aromas",
+        price100g: 7.00,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/fumaca-em-po.jpg",
+        bowlStyle: "smoked-tan",
+        description: "Concede aroma e sabor autêntico de defumado a carnes, feijão, hambúrgueres, molhos barbecue e legumes."
+      },
+      {
+        id: "alho-cebola-salsa",
+        code: "966",
+        name: "Alho, Cebola e Salsa Desidratados",
+        category: "desidratados",
+        catLabel: "Alho, Cebola & Pimentões",
+        price100g: 8.50,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/alho-cebola-salsa.jpg",
+        bowlStyle: "garlic-parsley",
+        description: "O trio clássico da cozinha brasileira já picado e desidratado, prático para refogados, arroz e sopas."
+      },
+      {
+        id: "chimichurri-premium",
+        code: "91",
+        name: "Chimichurri Premium",
+        category: "temperos",
+        catLabel: "Temperos & Misturas",
+        price100g: 9.50,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/chimichurri-premium.jpg",
+        bowlStyle: "chimichurri",
+        description: "Seleção especial de ervas finas desidratadas, alho, cebola e pimenta. Perfeito para churrasco e marinadas."
+      },
+      {
+        id: "chimichurri-completo",
+        code: "9211",
+        name: "Chimichurri Completo",
+        category: "temperos",
+        catLabel: "Temperos & Misturas",
+        price100g: 7.50,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/chimichurri-completo.jpg",
+        bowlStyle: "chimichurri",
+        description: "Mistura tradicional argentina de ervas aromáticas e especiarias para carnes grelhadas, assados e vinagretes."
+      },
+      {
+        id: "tempero-pega-marido",
+        code: "126",
+        name: "Tempero Pega Marido",
+        category: "temperos",
+        catLabel: "Temperos & Misturas",
+        price100g: 8.00,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/tempero-pega-marido.jpg",
+        bowlStyle: "herb-gold",
+        description: "Mix aromático com cebola, alho, açafrão, pimentão vermelho, alecrim, tomate, pimenta calabresa, manjericão e salsa."
+      },
+      {
+        id: "tempero-edu-guedes",
+        code: "114",
+        name: "Tempero Edu Guedes",
+        category: "temperos",
+        catLabel: "Temperos & Misturas",
+        price100g: 8.00,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/tempero-edu-guedes.jpg",
+        bowlStyle: "chimichurri",
+        description: "Combinação versátil de ervas finas, legumes desidratados e especiarias suaves para aves, peixes e omeletes."
+      },
+      {
+        id: "tempero-caipira",
+        code: "9216",
+        name: "Tempero Caipira",
+        category: "temperos",
+        catLabel: "Temperos & Misturas",
+        price100g: 8.50,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/tempero-caipira.jpg",
+        bowlStyle: "herb-red",
+        description: "Alho frito, cebola, páprica, colorau, salsa, manjericão, louro e toque defumado para pratos caseiros e feijão."
+      },
+      {
+        id: "pimentao-verde",
+        code: "9667",
+        name: "Pimentão Verde Desidratado",
+        category: "desidratados",
+        catLabel: "Alho, Cebola & Pimentões",
+        price100g: 10.50,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/pimentao-verde.jpg",
+        bowlStyle: "green-pepper",
+        description: "Flocos de pimentão verde selecionado, hidratam rapidamente em molhos, moquecas, recheios e refogados."
+      },
+      {
+        id: "pimentao-vermelho",
+        code: "9666",
+        name: "Pimentão Vermelho Desidratado",
+        category: "desidratados",
+        catLabel: "Alho, Cebola & Pimentões",
+        price100g: 10.50,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/pimentao-vermelho.jpg",
+        bowlStyle: "red-pepper",
+        description: "Flocos adocicados de pimentão vermelho para dar cor, textura e sabor especial a ensopados e arrozes."
+      },
+      {
+        id: "tempera-tudo",
+        code: "111",
+        name: "Tempera Tudo",
+        category: "temperos",
+        catLabel: "Temperos & Misturas",
+        price100g: 7.00,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/tempera-tudo.jpg",
+        bowlStyle: "herb-red",
+        description: "Flocos de alho, cebola, orégano, coentro, cebolinha, salsa, tomate, pimentão e colorífico para uso diário."
+      },
+      {
+        id: "tempero-ana-maria",
+        code: "110",
+        name: "Tempero Ana Maria",
+        category: "temperos",
+        catLabel: "Temperos & Misturas",
+        price100g: 7.00,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/tempero-ana-maria.jpg",
+        bowlStyle: "herb-gold",
+        description: "Mistura dourada e perfumada de ervas e especiarias suaves, excelente para frango, sopas, caldos e legumes."
+      },
+      {
+        id: "creme-de-cebola",
+        code: "118",
+        name: "Creme de Cebola",
+        category: "temperos",
+        catLabel: "Temperos & Misturas",
+        price100g: 6.00,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/creme-de-cebola.jpg",
+        bowlStyle: "cream-powder",
+        description: "Ideal para dar liga e sabor em hambúrguer caseiro, almôndegas, patês, sopas cremosas e assados."
+      },
+      {
+        id: "cebola-em-po",
+        code: "122",
+        name: "Cebola em Pó",
+        category: "desidratados",
+        catLabel: "Alho, Cebola & Pimentões",
+        price100g: 8.50,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/cebola-em-po.jpg",
+        bowlStyle: "cream-powder",
+        description: "Cebola desidratada finamente moída, dissolve facilmente em marinadas, molhos, empanados e temperos secos."
+      },
+      {
+        id: "alho-em-po",
+        code: "121",
+        name: "Alho em Pó",
+        category: "desidratados",
+        catLabel: "Alho, Cebola & Pimentões",
+        price100g: 8.50,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/alho-em-po.jpg",
+        bowlStyle: "cream-powder",
+        description: "Sabor concentrado de alho puro sem precisar descascar ou picar. Indispensável em dry rubs e molhos."
+      },
+      {
+        id: "cominho-em-po",
+        code: "210",
+        name: "Cominho em Pó",
+        category: "especiarias",
+        catLabel: "Especiarias & Pimentas",
+        price100g: 6.00,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/cominho-em-po.jpg",
+        bowlStyle: "cumin-tan",
+        description: "Especiaria aromática clássica para feijão, carnes de panela, quibe, chili e pratos da culinária nordestina."
+      },
+      {
+        id: "pimenta-reino-po",
+        code: "103",
+        name: "Pimenta do Reino em Pó",
+        category: "especiarias",
+        catLabel: "Especiarias & Pimentas",
+        price100g: 10.00,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/pimenta-reino-po.jpg",
+        bowlStyle: "pepper-black-ground",
+        description: "Pimenta-do-reino preta moída fina, aroma intenso para finalizar carnes, massas, ovos e molhos."
+      },
+      {
+        id: "pimenta-reino-grao",
+        code: "105",
+        name: "Pimenta do Reino em Grão",
+        category: "especiarias",
+        catLabel: "Especiarias & Pimentas",
+        price100g: 20.00,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/pimenta-reino-grao.jpg",
+        bowlStyle: "pepper-black-whole",
+        description: "Grãos inteiros selecionados para moedor, preservando todos os óleos essenciais e o frescor na hora de servir."
+      },
+      {
+        id: "pimenta-reino-branca-po",
+        code: "104",
+        name: "Pimenta do Reino Branca em Pó",
+        category: "especiarias",
+        catLabel: "Especiarias & Pimentas",
+        price100g: 15.00,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/pimenta-reino-branca-po.jpg",
+        bowlStyle: "pepper-white",
+        description: "Sabor delicado e picância elegante, ideal para molho branco, purês, peixes, aves e sopas claras."
+      },
+      {
+        id: "tempero-baiano-sem-pimenta",
+        code: "1122",
+        name: "Tempero Baiano Sem Pimenta",
+        category: "temperos",
+        catLabel: "Temperos & Misturas",
+        price100g: 6.00,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/tempero-baiano-sem-pimenta.jpg",
+        bowlStyle: "turmeric-gold",
+        description: "Todo o aroma rico das especiarias baianas com suavidade, sem ardência, para agradar toda a família."
+      },
+      {
+        id: "tempero-baiano",
+        code: "112",
+        name: "Tempero Baiano",
+        category: "temperos",
+        catLabel: "Temperos & Misturas",
+        price100g: 6.00,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/tempero-baiano.jpg",
+        bowlStyle: "cumin-olive",
+        description: "Combinação tradicional e encorpada com pimenta, coentro, cominho e cúrcuma para carnes, feijão e ensopados."
+      },
+      {
+        id: "alho-frito",
+        code: "119",
+        name: "Alho Frito Granulado",
+        category: "desidratados",
+        catLabel: "Alho, Cebola & Pimentões",
+        price100g: 7.70,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/alho-frito.jpg",
+        bowlStyle: "garlic-fried",
+        description: "Grânulos dourados e crocantes de alho frito para finalizar arroz, feijão, massas, saladas e farofas."
+      },
+      {
+        id: "alho-desidratado-flocos",
+        code: "1190",
+        name: "Alho Desidratado em Flocos",
+        category: "desidratados",
+        catLabel: "Alho, Cebola & Pimentões",
+        price100g: 8.00,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/alho-desidratado-flocos.jpg",
+        bowlStyle: "garlic-flakes",
+        description: "Lâminas de alho desidratado puro que reidratam no cozimento, garantindo praticidade sem desperdício."
+      },
+      {
+        id: "glutamato-ajinomoto",
+        code: "117",
+        name: "Glutamato Monossódico (Ajinomoto)",
+        category: "especiarias",
+        catLabel: "Realçador de Sabor",
+        price100g: 7.00,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/glutamato-ajinomoto.jpg",
+        bowlStyle: "white-crystal",
+        description: "Realçador de sabor umami para equilibrar e intensificar o gosto natural de carnes, caldos, molhos e refogados."
+      },
+      {
+        id: "tempero-fit-frango",
+        code: "1101",
+        name: "Tempero Fit Frango",
+        category: "temperos",
+        catLabel: "Temperos & Misturas",
+        price100g: 7.00,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/tempero-fit-frango.jpg",
+        bowlStyle: "turmeric-gold",
+        description: "Blend funcional com alho, cebola, cúrcuma, páprica, cominho e especiarias para grelhados leves e saborosos."
+      },
+      {
+        id: "tempero-frango-premium",
+        code: "3591",
+        name: "Tempero Frango Premium",
+        category: "temperos",
+        catLabel: "Temperos & Misturas",
+        price100g: 7.50,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/tempero-frango-premium.jpg",
+        bowlStyle: "herb-gold",
+        description: "Cebola, alho, cúrcuma, páprica doce, pimenta-do-reino, manjericão, tomilho, alecrim e louro para assados dourados."
+      },
+      {
+        id: "tempero-do-chef",
+        code: "359",
+        name: "Tempero do Chef",
+        category: "temperos",
+        catLabel: "Temperos & Misturas",
+        price100g: 7.00,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/tempero-do-chef.jpg",
+        bowlStyle: "herb-gold",
+        description: "Cebola e alho granulados, tomate em flocos, pimentão verde, cúrcuma e cenoura para dar toque gourmet ao dia a dia."
+      },
+      {
+        id: "lemon-pepper-tradicional",
+        code: "212",
+        name: "Lemon Pepper Tradicional",
+        category: "temperos",
+        catLabel: "Temperos & Misturas",
+        price100g: 7.50,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/lemon-pepper-tradicional.jpg",
+        bowlStyle: "lemon-pepper",
+        description: "Frescor cítrico do limão combinado com pimenta-do-reino moída. Irresistível em frango, peixes, batatas e saladas."
+      },
+      {
+        id: "tempero-gourmet",
+        code: "1212",
+        name: "Tempero Gourmet",
+        category: "temperos",
+        catLabel: "Temperos & Misturas",
+        price100g: 9.50,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/tempero-gourmet.jpg",
+        bowlStyle: "gourmet-mix",
+        description: "Mix nobre em flocos com pimentão verde, cebola, alho, tomate, salsa, folhas de louro e especiarias selecionadas."
+      },
+      {
+        id: "tempero-bife-acebolado",
+        code: "9215",
+        name: "Tempero Bife Acebolado",
+        category: "temperos",
+        catLabel: "Temperos & Misturas",
+        price100g: 7.50,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/tempero-bife-acebolado.jpg",
+        bowlStyle: "herb-red",
+        description: "Cebola e alho granulados tostados, páprica e salsa desidratada para deixar bifes e grelhados suculentos."
+      },
+      {
+        id: "tempero-para-feijao",
+        code: "125",
+        name: "Tempero para Feijão",
+        category: "temperos",
+        catLabel: "Temperos & Misturas",
+        price100g: 8.50,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/tempero-para-feijao.jpg",
+        bowlStyle: "herb-red",
+        description: "Cebola, alho, proteína de soja sabor bacon, louro e colorau para deixar o caldo do feijão encorpado e saboroso."
+      },
+      {
+        id: "paprica-picante",
+        code: "101",
+        name: "Páprica Picante",
+        category: "especiarias",
+        catLabel: "Especiarias & Pimentas",
+        price100g: 6.00,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/paprica-picante.jpg",
+        bowlStyle: "paprika-bright",
+        description: "Pimentões vermelhos selecionados moídos com toque picante vibrante para carnes, batatas rústicas e molhos."
+      },
+      {
+        id: "paprica-doce",
+        code: "100",
+        name: "Páprica Doce",
+        category: "especiarias",
+        catLabel: "Especiarias & Pimentas",
+        price100g: 6.00,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/paprica-doce.jpg",
+        bowlStyle: "paprika-sweet",
+        description: "Sabor suave e levemente adocicado com cor vermelha intensa, perfeita para aves, ovos, arroz e ensopados."
+      },
+      {
+        id: "paprica-doce-defumada",
+        code: "99",
+        name: "Páprica Doce Defumada",
+        category: "especiarias",
+        catLabel: "Especiarias & Pimentas",
+        price100g: 7.50,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/paprica-doce-defumada.jpg",
+        bowlStyle: "paprika-smoked",
+        description: "Pimentões defumados lentamente e moídos finamente. Traz profundidade de sabor de brasa a qualquer receita."
+      },
+      {
+        id: "acafrao-curcuma",
+        code: "257",
+        name: "Açafrão / Cúrcuma em Pó",
+        category: "especiarias",
+        catLabel: "Especiarias & Funcionais",
+        price100g: 7.50,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/acafrao-curcuma.jpg",
+        bowlStyle: "turmeric-gold",
+        description: "Cúrcuma pura de cor dourada intensa, reconhecida por suas propriedades antioxidantes e anti-inflamatórias."
       }
     ];
 
@@ -1957,10 +2447,33 @@
         "sunflower": { base: "#9C9283", grains: ["#B8AEA0", "#CFC6B8", "#82786A", "#DED7CB"], shape: "seed" },
         "sesame-mix": { base: "#8C857B", grains: ["#1E1E1E", "#F2ECE1", "#2E2E2E", "#DFD6C7"], shape: "dot" },
         "sesame-black": { base: "#1C1D1F", grains: ["#0E0F10", "#34363A", "#4A4D52", "#252729"], shape: "dot" },
-        "quinoa-mix": { base: "#8B5E45", grains: ["#EFE6D8", "#9E3B2E", "#262322", "#D9B98C"], shape: "round" }
+        "quinoa-mix": { base: "#8B5E45", grains: ["#EFE6D8", "#9E3B2E", "#262322", "#D9B98C"], shape: "round" },
+        "paprika-bright": { base: "#D9431F", grains: ["#E85831", "#BA3212", "#F26E44", "#9E250B"], shape: "powder" },
+        "paprika-sweet": { base: "#C43B1E", grains: ["#D64C2E", "#A32A12", "#E36244", "#8C210C"], shape: "powder" },
+        "paprika-smoked": { base: "#A62F19", grains: ["#BD3E24", "#85210F", "#CF5136", "#6E190A"], shape: "powder" },
+        "chili-flakes": { base: "#B83A1B", grains: ["#D94B26", "#F2C96D", "#8C240E", "#E36B3B"], shape: "flake" },
+        "smoked-tan": { base: "#C9A882", grains: ["#D9BC9A", "#B38E66", "#E6CEB0", "#9C7852"], shape: "powder" },
+        "garlic-parsley": { base: "#A7A88A", grains: ["#EFE7D1", "#4B6E3C", "#DFD4B8", "#658A52"], shape: "flake" },
+        "chimichurri": { base: "#5B6E3A", grains: ["#748A4B", "#EFE5CE", "#B83723", "#3E4F24"], shape: "flake" },
+        "herb-gold": { base: "#C99628", grains: ["#E0AE38", "#5E7538", "#EFE3C6", "#A67617"], shape: "flake" },
+        "herb-red": { base: "#B85328", grains: ["#D46B3B", "#5C7338", "#E8C382", "#8F3917"], shape: "flake" },
+        "green-pepper": { base: "#697540", grains: ["#839154", "#4D572B", "#9BA86A", "#3B451E"], shape: "flake" },
+        "red-pepper": { base: "#B53824", grains: ["#D14B34", "#8F2515", "#E3654F", "#701A0D"], shape: "flake" },
+        "cream-powder": { base: "#EAE1D0", grains: ["#F5EFE2", "#D9CEBA", "#FFFBF2", "#C9BCA6"], shape: "powder" },
+        "cumin-tan": { base: "#9C7A54", grains: ["#B39068", "#80613E", "#C7A67E", "#6B4E2E"], shape: "powder" },
+        "cumin-olive": { base: "#8D8548", grains: ["#A69D5B", "#706832", "#BDB46E", "#595224"], shape: "powder" },
+        "pepper-black-ground": { base: "#575550", grains: ["#3B3935", "#78756E", "#242320", "#918E86"], shape: "powder" },
+        "pepper-black-whole": { base: "#2A2826", grains: ["#171615", "#474440", "#5C5853", "#363330"], shape: "round" },
+        "pepper-white": { base: "#D6CFC2", grains: ["#E6E0D5", "#BDB5A6", "#F2EDE4", "#A69E8F"], shape: "powder" },
+        "turmeric-gold": { base: "#D9941E", grains: ["#EBAA31", "#BA7911", "#F5BE4E", "#996009"], shape: "powder" },
+        "garlic-fried": { base: "#C99B4C", grains: ["#DEAD5C", "#A87D32", "#ECC275", "#8C6423"], shape: "round" },
+        "garlic-flakes": { base: "#E6D9BE", grains: ["#F5ECD8", "#CFC0A3", "#FFF8EB", "#B8A88A"], shape: "flake" },
+        "white-crystal": { base: "#F0F2F5", grains: ["#FFFFFF", "#DCE1E8", "#E6EBF0", "#CFD6DE"], shape: "dot" },
+        "lemon-pepper": { base: "#D9C868", grains: ["#EBDC7F", "#2E2E2B", "#C2B04E", "#4A4A45"], shape: "powder" },
+        "gourmet-mix": { base: "#A37838", grains: ["#587338", "#C43E27", "#EFE3C6", "#D9A438"], shape: "flake" }
       };
 
-      const pal = palettes[style] || palettes["chia"];
+      const pal = palettes[style] || palettes["chimichurri"];
       ctx.fillStyle = pal.base;
       ctx.fillRect(cx - innerR, cy - innerR, innerR * 2, innerR * 2);
 
@@ -1986,8 +2499,10 @@
         ctx.beginPath();
         if (pal.shape === "seed") {
           ctx.ellipse(0, 0, 5.2, 2.5, 0, 0, Math.PI * 2);
+        } else if (pal.shape === "flake") {
+          ctx.ellipse(0, 0, 4.4, 2.8, 0, 0, Math.PI * 2);
         } else if (pal.shape === "round") {
-          ctx.arc(0, 0, 2.7, 0, Math.PI * 2);
+          ctx.arc(0, 0, 2.8, 0, Math.PI * 2);
         } else {
           ctx.arc(0, 0, 1.8, 0, Math.PI * 2);
         }
@@ -2006,7 +2521,8 @@
 
     function renderHeroShowcase() {
       const container = document.getElementById("heroShowcase");
-      const featured = [PRODUCTS[2], PRODUCTS[1], PRODUCTS[0], PRODUCTS[7]];
+      const featuredIds = ["farinha-chia", "chimichurri-premium", "paprica-doce-defumada", "lemon-pepper-tradicional"];
+      const featured = featuredIds.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
       container.innerHTML = featured.map(p => `
         <div class="mini-jar">
           <canvas width="140" height="140" data-bowl="${p.bowlStyle}"></canvas>
@@ -2022,6 +2538,7 @@
 
     function renderProducts() {
       const grid = document.getElementById("productGrid");
+      const counter = document.getElementById("catalogCounter");
       const filtered = PRODUCTS.filter(p => {
         const matchesCat =
           activeCategory === "todos" ||
@@ -2032,9 +2549,13 @@
           !q ||
           p.name.toLowerCase().includes(q) ||
           p.description.toLowerCase().includes(q) ||
-          p.code.includes(q);
+          p.code.toLowerCase().includes(q);
         return matchesCat && matchesSearch;
       });
+
+      if (counter) {
+        counter.textContent = `Exibindo ${filtered.length} ${filtered.length === 1 ? "produto" : "produtos"}`;
+      }
 
       if (!filtered.length) {
         grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; padding:40px; color:var(--muted);">Nenhum produto encontrado para essa busca.</p>`;
@@ -2057,7 +2578,7 @@
               <canvas width="220" height="220" data-bowl="${p.bowlStyle}" style="display:none; width:165px; height:165px;"></canvas>
             </div>
             <div class="product-body">
-              <div class="product-cat">${p.category === "farinhas" ? "Farinha Funcional" : p.category === "graos" ? "Grãos & Mix" : "Semente Natural"}</div>
+              <div class="product-cat">${p.catLabel || "Produto Natural"}</div>
               <h3 class="product-title">${p.name}</h3>
               <p class="product-desc">${p.description}</p>
 
