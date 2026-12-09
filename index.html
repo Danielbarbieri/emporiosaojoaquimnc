@@ -1458,7 +1458,7 @@
       whatsappNumber: "5511981986921",
       originCep: "11080200",
       instagramUrl: "https://www.instagram.com/emporiosaojoaquimnc",
-      pagbankWorkerUrl: "", // Ex: "https://pagbank-emporio.seu-usuario.workers.dev/create-order"
+      pagbankWorkerUrl: "https://pagbank-emporio.danielbarbierianalista.workers.dev/create-order", // Worker PagBank em produção
       pagbankDirectLink: "" // Opcional: link geral de pagamento PagBank se desejar redirecionar
     };
 
@@ -2030,11 +2030,14 @@ ${discount > 0 ? `*Desconto (EMPORIO10):* -${formatBRL(discount)}
       const waUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(summaryText)}`;
       document.getElementById("sendWhatsappOrderBtn").href = waUrl;
 
-      // Optional PagBank Worker API call when configured
+      closeDrawer();
+      document.getElementById("orderModal").classList.add("open");
+
+      // PagBank Worker API call (Cloudflare Worker em produção)
       const apiBox = document.getElementById("apiPaymentBox");
       if (STORE_CONFIG.pagbankWorkerUrl) {
         apiBox.style.display = "block";
-        apiBox.textContent = "Gerando cobrança oficial no PagBank / PagSeguro...";
+        apiBox.textContent = "⏳ Gerando link oficial de pagamento no PagBank / PagSeguro...";
         try {
           const resp = await fetch(STORE_CONFIG.pagbankWorkerUrl, {
             method: "POST",
@@ -2044,27 +2047,27 @@ ${discount > 0 ? `*Desconto (EMPORIO10):* -${formatBRL(discount)}
               customer: { name, phone },
               items: cart,
               shipping: { label: selectedShipping.label, cost: shippingCost, cep },
+              coupon: couponApplied ? "EMPORIO10" : null,
               payment_method: selectedPaymentMethod,
               total_amount_cents: Math.round(total * 100)
             })
           });
-          const pgData = await resp.json();
-          if (pgData.checkout_url) {
-            apiBox.innerHTML = `✅ Cobrança PagSeguro criada! <a href="${pgData.checkout_url}" target="_blank" rel="noopener" style="font-weight:700; color:var(--forest);">Clique aqui para pagar agora no PagBank</a>`;
-          } else if (pgData.qr_code_text) {
+          const pgData = await resp.json().catch(() => ({}));
+          if (resp.ok && pgData.checkout_url) {
+            apiBox.innerHTML = `✅ <strong>Cobrança oficial PagBank gerada!</strong><br><a href="${pgData.checkout_url}" target="_blank" rel="noopener" class="btn-primary" style="display:inline-flex; margin-top:10px; width:100%; justify-content:center;">Pagar agora no PagBank (Pix, Cartão ou Boleto)</a>`;
+          } else if (resp.ok && pgData.qr_code_text) {
             apiBox.innerHTML = `✅ <strong>Pix PagSeguro gerado!</strong> Código Copia e Cola:<br><code style="word-break:break-all; font-size:0.76rem;">${pgData.qr_code_text}</code>`;
           } else {
-            apiBox.style.display = "none";
+            console.warn("PagBank Worker response:", resp.status, pgData);
+            apiBox.textContent = "Não foi possível gerar o link automático agora. Envie o pedido no WhatsApp abaixo para receber o link seguro PagBank.";
           }
         } catch (e) {
+          console.warn("PagBank Worker network error:", e);
           apiBox.textContent = "Finalize enviando o pedido no WhatsApp abaixo para receber o link seguro PagBank.";
         }
       } else {
         apiBox.style.display = "none";
       }
-
-      closeDrawer();
-      document.getElementById("orderModal").classList.add("open");
     }
 
     // Drawer Controls
