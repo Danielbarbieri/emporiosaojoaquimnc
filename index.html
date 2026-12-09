@@ -2003,8 +2003,7 @@
 
       const itemsLines = cart.map(i =>
         `• ${i.qty}x ${i.name} (${i.weightLabel}) [Cód. #${i.code}] — ${formatBRL(i.unitPrice * i.qty)}`
-      ).join("
-");
+      ).join("\n");
 
       const cityUf = resolvedAddress ? `${resolvedAddress.localidade}/${resolvedAddress.uf}` : "";
       const fullAddress = selectedShipping.id === "retirada"
