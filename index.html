@@ -745,7 +745,7 @@
 
     .product-media {
       position: relative;
-      height: 205px;
+      height: 215px;
       background: radial-gradient(circle at center, #FFFDF9 0%, var(--linen) 100%);
       display: flex;
       align-items: center;
@@ -754,15 +754,99 @@
       overflow: hidden;
     }
 
+    .product-media.is-unit {
+      height: 270px;
+    }
+
+    .product-media .media-bg {
+      position: absolute;
+      inset: -16px;
+      background-size: cover;
+      background-position: center;
+      filter: blur(20px) saturate(1.15) brightness(0.96);
+      opacity: 0.42;
+      transform: scale(1.12);
+      pointer-events: none;
+    }
+
     .product-media img {
+      position: relative;
+      z-index: 1;
       width: 100%;
       height: 100%;
       object-fit: cover;
+      cursor: zoom-in;
+      transition: transform 0.25s ease;
+    }
+
+    .product-media:hover img {
+      transform: scale(1.03);
     }
 
     .product-media.is-unit img {
+      width: auto;
+      max-width: 92%;
+      height: 92%;
       object-fit: contain;
-      padding: 6px;
+      border-radius: 10px;
+      box-shadow: 0 10px 26px rgba(18, 41, 30, 0.22);
+    }
+
+    .product-media .product-code,
+    .product-media .promo-tag {
+      z-index: 2;
+    }
+
+    /* Photo Zoom Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+      padding: 20px;
+      background: rgba(12, 26, 19, 0.88);
+      backdrop-filter: blur(6px);
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: min(92vw, 680px);
+      max-height: 82vh;
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      object-fit: contain;
+      background: #fff;
+    }
+
+    .lightbox-caption {
+      color: #F7F3EB;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(18, 41, 30, 0.85);
+      color: #fff;
+      font-size: 1.4rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
     }
 
     .product-code {
@@ -1803,6 +1887,13 @@
   </a>
 
   <div class="toast" id="toast"></div>
+
+  <!-- Photo Zoom Lightbox -->
+  <div class="lightbox" id="photoLightbox" onclick="closePhotoLightbox()">
+    <button type="button" class="lightbox-close" aria-label="Fechar foto">&times;</button>
+    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
 
   <footer>
     <div class="footer-grid">
@@ -4369,10 +4460,12 @@
         return `
           <article class="product-card">
             <div class="product-media ${isUnit ? "is-unit" : ""}" id="media-${p.id}">
+              ${isUnit ? `<div class="media-bg" style="background-image:url('${p.image}');"></div>` : ""}
               <span class="product-code">${badgeText}</span>
               ${p.promo ? `<span class="promo-tag">Promoção</span>` : ""}
               <img src="${p.image}" alt="${p.name}" loading="lazy"
-                   onerror="this.style.display='none'; this.nextElementSibling.style.display='${isUnit ? "flex" : "block"}';" />
+                   onclick="openPhotoLightbox('${p.image}', '${p.name.replace(/'/g, "\\'")}')"
+                   onerror="this.style.display='none'; if(this.parentElement.querySelector('.media-bg')) this.parentElement.querySelector('.media-bg').style.display='none'; this.nextElementSibling.style.display='${isUnit ? "flex" : "block"}';" />
               ${mediaFallbackHtml}
             </div>
             <div class="product-body">
@@ -4406,6 +4499,18 @@
     window.selectProductWeight = function(productId, weightIdx) {
       selectedWeights[productId] = weightIdx;
       renderProducts();
+    };
+
+    window.openPhotoLightbox = function(src, title) {
+      const lb = document.getElementById("photoLightbox");
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightboxImg").alt = title;
+      document.getElementById("lightboxCaption").textContent = title;
+      lb.classList.add("open");
+    };
+
+    window.closePhotoLightbox = function() {
+      document.getElementById("photoLightbox").classList.remove("open");
     };
 
     window.addToCart = function(productId) {
