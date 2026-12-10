@@ -760,6 +760,11 @@
       object-fit: cover;
     }
 
+    .product-media.is-unit img {
+      object-fit: contain;
+      padding: 6px;
+    }
+
     .product-code {
       position: absolute;
       top: 12px;
@@ -1587,7 +1592,7 @@
           Escolha o peso ideal (100g, 250g, 500g ou 1kg), calcule o frete na hora pelo seu CEP e finalize com segurança via PagBank / PagSeguro ou atendimento direto com a Cintia Costa.
         </p>
         <div class="hero-cta">
-          <a href="#catalogo" class="btn-primary">Ver 149 Produtos Disponíveis</a>
+          <a href="#catalogo" class="btn-primary">Ver 157 Produtos Disponíveis</a>
           <a href="https://wa.me/5511981986921?text=Ol%C3%A1%20Cintia!%20Vim%20pelo%20site%20do%20Emp%C3%B3rio%20S%C3%A3o%20Joaquim%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida." target="_blank" rel="noopener" class="btn-secondary">
             Falar no WhatsApp
           </a>
@@ -1641,12 +1646,12 @@
         <h2>Nossos Produtos Naturais, Temperos & Mercearia</h2>
         <p>Escolha a gramatura nos itens a granel ou adicione diretamente os produtos embalados, méis, pastas, cosméticos e utensílios.</p>
       </div>
-      <span class="catalog-counter" id="catalogCounter">Exibindo 149 produtos</span>
+      <span class="catalog-counter" id="catalogCounter">Exibindo 157 produtos</span>
     </div>
 
     <div class="controls-bar">
       <div class="filter-pills" id="categoryFilters">
-        <button class="pill active" data-cat="todos">Todos (149)</button>
+        <button class="pill active" data-cat="todos">Todos (157)</button>
         <button class="pill" data-cat="temperos">Temperos & Misturas</button>
         <button class="pill" data-cat="especiarias">Especiarias & Pimentas</button>
         <button class="pill" data-cat="desidratados">Alho, Cebola & Pimentões</button>
@@ -2989,6 +2994,21 @@
         description: "Óleo de coco extravirgem Copra prensado a frio em pote de vidro (200ml), ideal para cozinha saudável e cuidados pessoais."
       },
       {
+        id: "oleo-coco-copra-sem-sabor-200ml",
+        type: "unit",
+        code: null,
+        name: "Óleo de Coco Copra Sem Sabor e Sem Cheiro (Vidro)",
+        category: "mercearia",
+        catLabel: "Mercearia & Mel",
+        unitLabel: "200ml",
+        unitPrice: 32.00,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/oleo-coco-copra-sem-sabor-200ml.jpg",
+        icon: "🥥",
+        description: "Óleo de coco Copra sem sabor e sem cheiro em pote de vidro (200ml), perfeito para cozinhar pratos salgados sem alterar o gosto."
+      },
+      {
         id: "oleo-coco-copra-sache",
         type: "unit",
         code: null,
@@ -3127,7 +3147,7 @@
         id: "pasta-amendoim-power1one-1kg",
         type: "unit",
         code: null,
-        name: "Pasta de Amendoim Power1One (Pote 1kg)",
+        name: "Pasta de Amendoim Integral Tradicional Power1One (1kg)",
         category: "pastas-doces",
         catLabel: "Pastas & Doces",
         unitLabel: "1kg",
@@ -3136,14 +3156,44 @@
         promo: false,
         image: "imagens/pasta-amendoim-power1one-1kg.jpg",
         icon: "🥜",
-        description: "Pote econômico de 1kg da pasta de amendoim integral Power1One — ótimo custo-benefício para quem consome todo dia."
+        description: "Pote econômico de 1kg da pasta de amendoim integral tradicional Power1One — zero açúcar, zero lactose e vegana."
+      },
+      {
+        id: "pasta-amendoim-power1one-crocante-1kg",
+        type: "unit",
+        code: null,
+        name: "Pasta de Amendoim Integral Crocante Power1One (1kg)",
+        category: "pastas-doces",
+        catLabel: "Pastas & Doces",
+        unitLabel: "1kg",
+        unitPrice: 32.00,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/pasta-amendoim-power1one-crocante-1kg.jpg",
+        icon: "🥜",
+        description: "Pote econômico de 1kg da pasta de amendoim integral crocante Power1One com pedacinhos de amendoim torrado."
+      },
+      {
+        id: "pasta-amendoim-leite-em-po",
+        type: "unit",
+        code: null,
+        name: "Pasta de Amendoim Leite em Pó (Power1One)",
+        category: "pastas-doces",
+        catLabel: "Pastas & Doces",
+        unitLabel: "600g",
+        unitPrice: 56.00,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/pasta-amendoim-leite-em-po.jpg",
+        icon: "🥜",
+        description: "Pasta de amendoim gourmet Power1One sabor Leite em Pó (600g), textura super cremosa e zero adição de açúcares."
       },
       // --- 11 NOVOS ITENS: COSMÉTICOS NATURAIS E UTENSÍLIOS ---
       {
         id: "sabonete-liquido-bio-instinto",
         type: "unit",
         code: null,
-        name: "Sabonete Líquido Bio Instinto (Barbatimão / Aroeira / Erva Doce)",
+        name: "Sabonete Líquido Bio Instinto Erva Doce",
         category: "cosmeticos",
         catLabel: "Cosméticos Naturais",
         unitLabel: "200ml",
@@ -3152,7 +3202,37 @@
         promo: false,
         image: "imagens/sabonete-liquido-bio-instinto.jpg",
         icon: "🧴",
-        description: "Sabonete líquido suave Bio Instinto (200ml) — escolha entre Barbatimão, Barbatimão e Aroeira ou Erva Doce."
+        description: "Sabonete líquido íntimo Bio Instinto Aromas do Brasil Erva Doce (200ml), com extratos de barbatimão e aroeira."
+      },
+      {
+        id: "sabonete-liquido-barbatimao-aroeira",
+        type: "unit",
+        code: null,
+        name: "Sabonete Líquido Bio Instinto Barbatimão e Aroeira",
+        category: "cosmeticos",
+        catLabel: "Cosméticos Naturais",
+        unitLabel: "200ml",
+        unitPrice: 15.00,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/sabonete-liquido-barbatimao-aroeira.jpg",
+        icon: "🧴",
+        description: "Sabonete líquido íntimo Bio Instinto Aromas do Brasil Barbatimão e Aroeira (200ml), com ácido láctico e pH equilibrado."
+      },
+      {
+        id: "sabonete-liquido-barbatimao",
+        type: "unit",
+        code: null,
+        name: "Sabonete Líquido Bio Instinto Barbatimão",
+        category: "cosmeticos",
+        catLabel: "Cosméticos Naturais",
+        unitLabel: "200ml",
+        unitPrice: 15.00,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/sabonete-liquido-barbatimao.jpg",
+        icon: "🧴",
+        description: "Sabonete líquido íntimo Bio Instinto Aromas do Brasil Barbatimão (200ml), hipoalergênico com controle 24h."
       },
       {
         id: "pomada-canela-de-velho",
@@ -3303,6 +3383,51 @@
         image: "imagens/caneca-relevo-geometrico.jpg",
         icon: "☕",
         description: "Caneca/copo com design moderno em relevo geométrico disponível nas cores Rosa ou Bege."
+      },
+      {
+        id: "caneca-porcelana-floral-verde",
+        type: "unit",
+        code: null,
+        name: "Caneca de Porcelana Floral Verde",
+        category: "cosmeticos",
+        catLabel: "Utensílios & Canecas",
+        unitLabel: "Unidade",
+        unitPrice: 25.00,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/caneca-porcelana-floral-verde.jpg",
+        icon: "☕",
+        description: "Caneca de porcelana verde com relevo artesanal e pintura floral delicada."
+      },
+      {
+        id: "caneca-porcelana-passaros",
+        type: "unit",
+        code: null,
+        name: "Caneca de Porcelana Pássaros",
+        category: "cosmeticos",
+        catLabel: "Utensílios & Canecas",
+        unitLabel: "Unidade",
+        unitPrice: 25.00,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/caneca-porcelana-passaros.jpg",
+        icon: "☕",
+        description: "Caneca de porcelana rosê com interior marrom e estampa delicada de pássaros e flores."
+      },
+      {
+        id: "caneca-porcelana-good-day",
+        type: "unit",
+        code: null,
+        name: "Caneca de Porcelana \"Good Day\"",
+        category: "cosmeticos",
+        catLabel: "Utensílios & Canecas",
+        unitLabel: "Unidade",
+        unitPrice: 25.00,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/caneca-porcelana-good-day.jpg",
+        icon: "☕",
+        description: "Caneca de porcelana estilo retrô esmaltado com borda preta e frase \"Good Day\"."
       },
       // --- 3 ITENS DE MERCEARIA COM PREÇO DO SISTEMA ---
       {
@@ -4243,7 +4368,7 @@
 
         return `
           <article class="product-card">
-            <div class="product-media" id="media-${p.id}">
+            <div class="product-media ${isUnit ? "is-unit" : ""}" id="media-${p.id}">
               <span class="product-code">${badgeText}</span>
               ${p.promo ? `<span class="promo-tag">Promoção</span>` : ""}
               <img src="${p.image}" alt="${p.name}" loading="lazy"
