@@ -843,6 +843,59 @@
       border-color: var(--forest);
     }
 
+    .weight-selector.variants-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .unit-pack-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--forest);
+      background: var(--linen);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      width: fit-content;
+    }
+
+    .unit-emblem {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #FFFFFF 0%, #EFE6D8 100%);
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-align: center;
+      padding: 8px;
+    }
+
+    .unit-emblem .emblem-emoji {
+      font-size: 2.3rem;
+      line-height: 1;
+    }
+
+    .unit-emblem .emblem-pack {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--forest);
+      background: rgba(27, 59, 43, 0.08);
+      padding: 2px 8px;
+      border-radius: 999px;
+      max-width: 94px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     .price-row {
       display: flex;
       align-items: baseline;
@@ -1534,7 +1587,7 @@
           Escolha o peso ideal (100g, 250g, 500g ou 1kg), calcule o frete na hora pelo seu CEP e finalize com segurança via PagBank / PagSeguro ou atendimento direto com a Cintia Costa.
         </p>
         <div class="hero-cta">
-          <a href="#catalogo" class="btn-primary">Ver 44 Produtos Disponíveis</a>
+          <a href="#catalogo" class="btn-primary">Ver 106 Produtos Disponíveis</a>
           <a href="https://wa.me/5511981986921?text=Ol%C3%A1%20Cintia!%20Vim%20pelo%20site%20do%20Emp%C3%B3rio%20S%C3%A3o%20Joaquim%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida." target="_blank" rel="noopener" class="btn-secondary">
             Falar no WhatsApp
           </a>
@@ -1585,21 +1638,25 @@
   <main class="section" id="catalogo">
     <div class="section-header">
       <div>
-        <h2>Nossos Produtos Naturais & Temperos</h2>
-        <p>Selecione a gramatura desejada em cada item. Produtos embalados na hora com identificação do código de prateleira.</p>
+        <h2>Nossos Produtos Naturais, Temperos & Mercearia</h2>
+        <p>Escolha a gramatura nos itens a granel ou adicione diretamente os produtos embalados, méis, pastas, cosméticos e utensílios.</p>
       </div>
-      <span class="catalog-counter" id="catalogCounter">Exibindo 44 produtos</span>
+      <span class="catalog-counter" id="catalogCounter">Exibindo 106 produtos</span>
     </div>
 
     <div class="controls-bar">
       <div class="filter-pills" id="categoryFilters">
-        <button class="pill active" data-cat="todos">Todos (44)</button>
+        <button class="pill active" data-cat="todos">Todos (106)</button>
         <button class="pill" data-cat="temperos">Temperos & Misturas</button>
         <button class="pill" data-cat="especiarias">Especiarias & Pimentas</button>
         <button class="pill" data-cat="desidratados">Alho, Cebola & Pimentões</button>
         <button class="pill" data-cat="sementes">Sementes</button>
-        <button class="pill" data-cat="farinhas">Farinhas</button>
+        <button class="pill" data-cat="farinhas">Farinhas & Pós</button>
         <button class="pill" data-cat="graos">Grãos & Mix</button>
+        <button class="pill" data-cat="granolas">Granolas & Confeitaria</button>
+        <button class="pill" data-cat="mercearia">Mercearia & Mel</button>
+        <button class="pill" data-cat="pastas-doces">Pastas & Doces</button>
+        <button class="pill" data-cat="cosmeticos">Cosméticos & Utensílios</button>
         <button class="pill" data-cat="promocoes">Promoções</button>
       </div>
 
@@ -1607,7 +1664,7 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
         </svg>
-        <input type="text" id="searchInput" placeholder="Buscar por páprica, chimichurri, chia, código..." />
+        <input type="text" id="searchInput" placeholder="Buscar por granola, mel, páprica, chia, código..." />
       </div>
     </div>
 
@@ -2360,6 +2417,891 @@
         image: "imagens/acafrao-curcuma.jpg",
         bowlStyle: "turmeric-gold",
         description: "Cúrcuma pura de cor dourada intensa, reconhecida por suas propriedades antioxidantes e anti-inflamatórias."
+      },
+      // --- 26 NOVOS PRODUTOS A GRANEL (PREÇO POR 100G) ---
+      {
+        id: "granola-frutas",
+        code: "83",
+        name: "Granola Frutas",
+        category: "granolas",
+        catLabel: "Granolas & Confeitaria",
+        price100g: 2.99,
+        oldPrice100g: null,
+        promo: true,
+        image: "imagens/granola-frutas.jpg",
+        bowlStyle: "granola",
+        description: "Promoção especial! Granola crocante com frutas desidratadas selecionadas para café da manhã, açaí e iogurtes."
+      },
+      {
+        id: "granola-sem-acucar",
+        code: "80",
+        name: "Granola Sem Açúcar",
+        category: "granolas",
+        catLabel: "Granolas & Confeitaria",
+        price100g: 2.99,
+        oldPrice100g: 5.00,
+        promo: true,
+        image: "imagens/granola-sem-acucar.jpg",
+        bowlStyle: "granola",
+        description: "Oferta imperdível (de R$ 5,00 por R$ 2,99/100g)! Mix leve de cereais tostados sem adição de açúcar."
+      },
+      {
+        id: "granola-crocante",
+        code: "2",
+        name: "Granola Crocante",
+        category: "granolas",
+        catLabel: "Granolas & Confeitaria",
+        price100g: 6.00,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/granola-crocante.jpg",
+        bowlStyle: "granola",
+        description: "Cereais integrais bem crocantes e saborosos, ideais para acompanhar frutas, vitaminas e tigelas de açaí."
+      },
+      {
+        id: "gotas-chocolate-leite",
+        code: "233",
+        name: "Gotas de Chocolate ao Leite",
+        category: "granolas",
+        catLabel: "Granolas & Confeitaria",
+        price100g: 8.00,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/gotas-chocolate-leite.jpg",
+        bowlStyle: "choc-milk",
+        description: "Gotas cremosas de chocolate ao leite perfeitas para cookies, bolos, panetones e cobertura de açaí."
+      },
+      {
+        id: "gotas-chocolate-meio-amargo",
+        code: "448",
+        name: "Gotas de Chocolate Meio Amargo",
+        category: "granolas",
+        catLabel: "Granolas & Confeitaria",
+        price100g: 9.00,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/gotas-chocolate-meio-amargo.jpg",
+        bowlStyle: "choc-dark",
+        description: "Equilíbrio ideal de cacau em gotas forneáveis para receitas de confeitaria e lanches menos doces."
+      },
+      {
+        id: "gotas-chocolate-branco",
+        code: "449",
+        name: "Gotas de Chocolate Branco",
+        category: "granolas",
+        catLabel: "Granolas & Confeitaria",
+        price100g: 9.00,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/gotas-chocolate-branco.jpg",
+        bowlStyle: "choc-white",
+        description: "Gotas delicadas de chocolate branco para cookies, brownies, sobremesas e misturas doces."
+      },
+      {
+        id: "coco-em-flocos",
+        code: "40",
+        name: "Coco em Flocos",
+        category: "granolas",
+        catLabel: "Granolas & Confeitaria",
+        price100g: 9.50,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/coco-em-flocos.jpg",
+        bowlStyle: "coconut",
+        description: "Flocos naturais de coco seco com textura macia e aroma fresco para bolos, cocadas, granolas e doces."
+      },
+      {
+        id: "coco-medio-ralado",
+        code: "42",
+        name: "Coco Médio Ralado",
+        category: "granolas",
+        catLabel: "Granolas & Confeitaria",
+        price100g: 7.00,
+        oldPrice100g: 8.50,
+        promo: true,
+        image: "imagens/coco-medio-ralado.jpg",
+        bowlStyle: "coconut",
+        description: "Promoção especial! Coco ralado médio selecionado, ideal para beijinho, tapioca, cuscuz e confeitaria."
+      },
+      {
+        id: "xilitol",
+        code: "25",
+        name: "Xilitol",
+        category: "granolas",
+        catLabel: "Adoçante Natural",
+        price100g: 8.50,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/xilitol.jpg",
+        bowlStyle: "white-crystal",
+        description: "Adoçante natural de baixo índice glicêmico que substitui o açúcar na mesma proporção em bebidas e receitas."
+      },
+      {
+        id: "granulado-em-flocos",
+        code: "4452",
+        name: "Granulado em Flocos",
+        category: "granolas",
+        catLabel: "Granolas & Confeitaria",
+        price100g: 8.00,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/granulado-em-flocos.jpg",
+        bowlStyle: "choc-dark",
+        description: "Flocos crocantes de chocolate para acabamento gourmet em brigadeiros, bolos e sobremesas."
+      },
+      {
+        id: "granulado-tradicional",
+        code: "4450",
+        name: "Granulado Tradicional",
+        category: "granolas",
+        catLabel: "Granolas & Confeitaria",
+        price100g: 6.00,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/granulado-tradicional.jpg",
+        bowlStyle: "choc-milk",
+        description: "Clássico granulado sabor chocolate para brigadeiros, docinhos de festa, sorvetes e bolos caseiros."
+      },
+      {
+        id: "granulado-colorido",
+        code: "4453",
+        name: "Granulado Colorido",
+        category: "granolas",
+        catLabel: "Granolas & Confeitaria",
+        price100g: 5.00,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/granulado-colorido.jpg",
+        bowlStyle: "sprinkles-color",
+        description: "Confeitos coloridos vibrantes para decorar bolos, cupcakes, brigadeiros e sobremesas."
+      },
+      {
+        id: "cacau-em-po-100",
+        code: "4",
+        name: "Cacau em Pó 100%",
+        category: "granolas",
+        catLabel: "Granolas & Confeitaria",
+        price100g: 9.50,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/cacau-em-po-100.jpg",
+        bowlStyle: "cocoa-dark",
+        description: "Cacau puro 100% sem açúcar, rico em antioxidantes e sabor intenso para bolos fit, brownies e vitaminas."
+      },
+      {
+        id: "canela-em-po",
+        code: "5",
+        name: "Canela em Pó",
+        category: "especiarias",
+        catLabel: "Especiarias & Aromas",
+        price100g: 7.50,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/canela-em-po.jpg",
+        bowlStyle: "cinnamon",
+        description: "Canela aromática moída fina, termogênica natural para frutas, cafés, mingaus, bolos e chás."
+      },
+      {
+        id: "chocolate-em-po-50",
+        code: "167",
+        name: "Chocolate em Pó 50%",
+        category: "granolas",
+        catLabel: "Granolas & Confeitaria",
+        price100g: 14.00,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/chocolate-em-po-50.jpg",
+        bowlStyle: "cocoa-mid",
+        description: "Chocolate em pó 50% cacau com equilíbrio perfeito para brigadeiro gourmet, chocolate quente e tortas."
+      },
+      {
+        id: "bicarbonato-sodio-granel",
+        code: "172",
+        name: "Bicarbonato de Sódio (Granel)",
+        category: "mercearia",
+        catLabel: "Mercearia a Granel",
+        price100g: 2.00,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/bicarbonato-sodio-granel.jpg",
+        bowlStyle: "white-crystal",
+        description: "Bicarbonato de sódio puro a granel, versátil para culinária, fermentação de bolos e limpeza ecológica."
+      },
+      {
+        id: "gelatina-sem-sabor",
+        code: "16",
+        name: "Gelatina Sem Sabor",
+        category: "granolas",
+        catLabel: "Granolas & Confeitaria",
+        price100g: 16.00,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/gelatina-sem-sabor.jpg",
+        bowlStyle: "cream-powder",
+        description: "Gelatina incolor e sem sabor a granel, fonte de colágeno para mousses, cheesecakes e receitas proteicas."
+      },
+      {
+        id: "farinha-de-uva",
+        code: "398",
+        name: "Farinha de Uva",
+        category: "farinhas",
+        catLabel: "Farinhas & Pós Funcionais",
+        price100g: 8.50,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/farinha-de-uva.jpg",
+        bowlStyle: "grape-flour",
+        description: "Rica em resveratrol, fibras e antioxidantes naturais para adicionar em sucos, iogurtes, pães e bolos."
+      },
+      {
+        id: "ginseng-em-po",
+        code: "13",
+        name: "Ginseng em Pó",
+        category: "farinhas",
+        catLabel: "Farinhas & Pós Funcionais",
+        price100g: 6.00,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/ginseng-em-po.jpg",
+        bowlStyle: "smoked-tan",
+        description: "Raiz natural moída tradicionalmente utilizada para disposição física, foco mental e vitalidade."
+      },
+      {
+        id: "maca-peruana-em-po",
+        code: "7890",
+        name: "Maca Peruana em Pó",
+        category: "farinhas",
+        catLabel: "Farinhas & Pós Funcionais",
+        price100g: 10.00,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/maca-peruana-em-po.jpg",
+        bowlStyle: "smoked-tan",
+        description: "Superalimento andino fonte de energia natural, vitaminas e minerais para vitaminas, shakes e sucos."
+      },
+      {
+        id: "gengibre-em-po",
+        code: "29",
+        name: "Gengibre em Pó",
+        category: "especiarias",
+        catLabel: "Especiarias & Funcionais",
+        price100g: 8.50,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/gengibre-em-po.jpg",
+        bowlStyle: "ginger-powder",
+        description: "Gengibre desidratado moído, termogênico e aromático para chás, shots matinais, sucos detox e pratos orientais."
+      },
+      {
+        id: "feno-grego-em-po",
+        code: "7894",
+        name: "Feno Grego em Pó",
+        category: "farinhas",
+        catLabel: "Farinhas & Pós Funcionais",
+        price100g: 10.00,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/feno-grego-em-po.jpg",
+        bowlStyle: "cumin-tan",
+        description: "Sementes moídas de feno-grego, tradicionalmente usadas como funcional e especiaria na culinária indiana."
+      },
+      {
+        id: "tribulus-terrestris-em-po",
+        code: "605",
+        name: "Tribulus Terrestris em Pó",
+        category: "farinhas",
+        catLabel: "Farinhas & Pós Funcionais",
+        price100g: 10.00,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/tribulus-terrestris-em-po.jpg",
+        bowlStyle: "cumin-olive",
+        description: "Extrato em pó de Tribulus Terrestris muito procurado por praticantes de atividade física para vigor e energia."
+      },
+      {
+        id: "maca-preta-em-po",
+        code: "7892",
+        name: "Maca Preta em Pó",
+        category: "farinhas",
+        catLabel: "Farinhas & Pós Funcionais",
+        price100g: 20.00,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/maca-preta-em-po.jpg",
+        bowlStyle: "chia-flour",
+        description: "Variedade mais rara e concentrada da maca peruana, valorizada para resistência física, foco e desempenho."
+      },
+      {
+        id: "guarana-em-po",
+        code: "18",
+        name: "Guaraná em Pó",
+        category: "farinhas",
+        catLabel: "Farinhas & Pós Funcionais",
+        price100g: 5.00,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/guarana-em-po.jpg",
+        bowlStyle: "cinnamon",
+        description: "Energético natural amazônico rico em cafeína natural para dar disposição antes dos treinos ou no dia a dia."
+      },
+      {
+        id: "moringa-em-po",
+        code: "7893",
+        name: "Moringa em Pó",
+        category: "farinhas",
+        catLabel: "Farinhas & Pós Funcionais",
+        price100g: 10.00,
+        oldPrice100g: null,
+        promo: false,
+        image: "imagens/moringa-em-po.jpg",
+        bowlStyle: "moringa-green",
+        description: "Folhas de moringa oleífera moídas, superalimento verde rico em vitaminas, cálcio, ferro e antioxidantes."
+      },
+      // --- 25 NOVOS ITENS UNITÁRIOS: MERCEARIA, MEL, PASTAS E DOCES ---
+      {
+        id: "vinagre-maca-almaromi",
+        type: "unit",
+        code: null,
+        name: "Vinagre de Fruta Maçã Almaromi",
+        category: "mercearia",
+        catLabel: "Mercearia & Mel",
+        unitLabel: "400ml",
+        unitPrice: 10.00,
+        oldUnitPrice: null,
+        promo: true,
+        image: "imagens/vinagre-maca-almaromi.jpg",
+        icon: "🍎",
+        description: "Promoção especial! Vinagre natural de maçã Almaromi (400ml), ótimo para saladas, molhos e uso funcional diário."
+      },
+      {
+        id: "vinagre-maca-organico-almaromi",
+        type: "unit",
+        code: null,
+        name: "Vinagre de Fruta Maçã Orgânico Almaromi",
+        category: "mercearia",
+        catLabel: "Mercearia & Mel",
+        unitLabel: "400ml",
+        unitPrice: 15.00,
+        oldUnitPrice: null,
+        promo: true,
+        image: "imagens/vinagre-maca-organico-almaromi.jpg",
+        icon: "🍏",
+        description: "Promoção! Vinagre de maçã orgânico Almaromi (400ml), fermentação natural sem aditivos artificiais."
+      },
+      {
+        id: "percarbonato-de-sodio",
+        type: "unit",
+        code: null,
+        name: "Percarbonato de Sódio",
+        category: "mercearia",
+        catLabel: "Mercearia & Casa",
+        unitLabel: "Pacote",
+        unitPrice: 10.00,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/percarbonato-de-sodio.jpg",
+        icon: "🫧",
+        description: "Alvejante ecológico multiuso sem cloro, poderoso para remover manchas e branquear roupas naturalmente."
+      },
+      {
+        id: "bicarbonato-sodio-1kg",
+        type: "unit",
+        code: null,
+        name: "Bicarbonato de Sódio (Pacote Fechado)",
+        category: "mercearia",
+        catLabel: "Mercearia & Casa",
+        unitLabel: "1kg",
+        unitPrice: 15.00,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/bicarbonato-sodio-1kg.jpg",
+        icon: "📦",
+        description: "Pacote econômico fechado de 1kg de bicarbonato de sódio para uso culinário e limpeza doméstica."
+      },
+      {
+        id: "acucar-mascavo-jr",
+        type: "unit",
+        code: null,
+        name: "Açúcar Mascavo JR",
+        category: "mercearia",
+        catLabel: "Mercearia & Mel",
+        unitLabel: "500g",
+        unitPrice: 10.00,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/acucar-mascavo-jr.jpg",
+        icon: "🌾",
+        description: "Açúcar mascavo integral JR (500g), sem refinamento, preservando minerais naturais da cana-de-açúcar."
+      },
+      {
+        id: "pts-granulada-caramelo",
+        type: "unit",
+        code: null,
+        name: "PTS Granulada Caramelo (Proteína de Soja)",
+        category: "mercearia",
+        catLabel: "Mercearia & Proteínas",
+        unitLabel: "Pacote ~334g",
+        unitPrice: 10.02,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/pts-granulada-caramelo.jpg",
+        icon: "🫘",
+        description: "Proteína texturizada de soja granulada escura pesada na balança (~334g, base R$ 30,00/kg). Ideal para molhos e recheios."
+      },
+      {
+        id: "pts-grauda-caramelo",
+        type: "unit",
+        code: null,
+        name: "PTS Graúda Caramelo (Proteína de Soja)",
+        category: "mercearia",
+        catLabel: "Mercearia & Proteínas",
+        unitLabel: "Pacote ~336g",
+        unitPrice: 10.08,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/pts-grauda-caramelo.jpg",
+        icon: "🫘",
+        description: "Proteína texturizada de soja em pedaços graúdos pesada na balança (~336g, base R$ 30,00/kg) para strogonoff e ensopados."
+      },
+      {
+        id: "leite-coco-dubom-500ml",
+        type: "unit",
+        code: null,
+        name: "Leite de Coco Dubom (500ml)",
+        category: "mercearia",
+        catLabel: "Mercearia & Mel",
+        unitLabel: "500ml",
+        unitPrice: 7.00,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/leite-coco-dubom-500ml.jpg",
+        icon: "🥥",
+        description: "Leite de coco cremoso Dubom em garrafa de 500ml, excelente para moquecas, sobremesas, bolos e receitas fit."
+      },
+      {
+        id: "leite-coco-dubom-200ml",
+        type: "unit",
+        code: null,
+        name: "Leite de Coco Dubom (200ml)",
+        category: "mercearia",
+        catLabel: "Mercearia & Mel",
+        unitLabel: "200ml",
+        unitPrice: 3.50,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/leite-coco-dubom-200ml.jpg",
+        icon: "🥥",
+        description: "Versão prática de 200ml do Leite de Coco Dubom na medida certa para receitas do dia a dia."
+      },
+      {
+        id: "granola-crocante-granny-500g",
+        type: "unit",
+        code: null,
+        name: "Granola Crocante Granny",
+        category: "granolas",
+        catLabel: "Granolas & Confeitaria",
+        unitLabel: "Pacote 500g",
+        unitPrice: 20.00,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/granola-crocante-granny-500g.jpg",
+        icon: "🥣",
+        description: "Pacote fechado de 500g da tradicional Granola Crocante Granny com cereais selecionados."
+      },
+      {
+        id: "rapadura-mineira-jr",
+        type: "unit",
+        code: null,
+        name: "Rapadura Mineira JR",
+        category: "pastas-doces",
+        catLabel: "Pastas & Doces",
+        unitLabel: "600g",
+        unitPrice: 10.00,
+        oldUnitPrice: null,
+        promo: true,
+        image: "imagens/rapadura-mineira-jr.jpg",
+        icon: "🍬",
+        description: "Promoção especial! Rapadura mineira tradicional JR (600g), energia natural e sabor autêntico de fazenda."
+      },
+      {
+        id: "desincha-sache",
+        type: "unit",
+        code: null,
+        name: "Desinchá (Sachê Avulso — Dia, Noite ou Verão)",
+        category: "mercearia",
+        catLabel: "Chás & Infusões",
+        unitLabel: "Unidade",
+        unitPrice: 3.00,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/desincha-sache.jpg",
+        icon: "🍵",
+        description: "Sachê avulso Desinchá (informe no WhatsApp se prefere Dia, Noite ou Verão) para experimentar no seu ritmo."
+      },
+      {
+        id: "bananinha-sem-acucar",
+        type: "unit",
+        code: null,
+        name: "Bananinha Sem Açúcar",
+        category: "pastas-doces",
+        catLabel: "Pastas & Doces",
+        unitLabel: "Unidade",
+        unitPrice: 4.00,
+        oldUnitPrice: null,
+        promo: true,
+        variants: [
+          { label: "1 un.", price: 4.00 },
+          { label: "Kit 3 un.", price: 9.00 }
+        ],
+        image: "imagens/bananinha-sem-acucar.jpg",
+        icon: "🍌",
+        description: "Doce natural de banana sem adição de açúcar! Escolha 1 unidade (R$ 4,00) ou aproveite o Kit com 3 por R$ 9,00."
+      },
+      {
+        id: "bala-banana-sem-acucar",
+        type: "unit",
+        code: null,
+        name: "Bala de Banana Sem Açúcar",
+        category: "pastas-doces",
+        catLabel: "Pastas & Doces",
+        unitLabel: "Unidade",
+        unitPrice: 0.50,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/bala-banana-sem-acucar.jpg",
+        icon: "🍌",
+        description: "Balinha deliciosa feita só com a doçura natural da banana, sem adição de açúcar. Ótima para levar na bolsa."
+      },
+      {
+        id: "oleo-coco-copra-200ml",
+        type: "unit",
+        code: null,
+        name: "Óleo de Coco Extravirgem Copra (Vidro)",
+        category: "mercearia",
+        catLabel: "Mercearia & Mel",
+        unitLabel: "200ml",
+        unitPrice: 32.00,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/oleo-coco-copra-200ml.jpg",
+        icon: "🥥",
+        description: "Óleo de coco extravirgem Copra prensado a frio em pote de vidro (200ml), ideal para cozinha saudável e cuidados pessoais."
+      },
+      {
+        id: "oleo-coco-copra-sache",
+        type: "unit",
+        code: null,
+        name: "Óleo de Coco Extravirgem Copra (Sachê)",
+        category: "mercearia",
+        catLabel: "Mercearia & Mel",
+        unitLabel: "15ml",
+        unitPrice: 3.00,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/oleo-coco-copra-sache.jpg",
+        icon: "🥥",
+        description: "Sachê dose única (15ml) de Óleo de Coco Extravirgem Copra, super prático para café bulletproof, viagens e hidratação."
+      },
+      {
+        id: "extrato-propolis-verde-abv",
+        type: "unit",
+        code: null,
+        name: "Extrato de Própolis Verde ABV",
+        category: "mercearia",
+        catLabel: "Mercearia & Mel",
+        unitLabel: "30ml",
+        unitPrice: 17.90,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/extrato-propolis-verde-abv.jpg",
+        icon: "🐝",
+        description: "Extrato de própolis verde ABV em conta-gotas (30ml), aliado tradicional da imunidade e bem-estar diário."
+      },
+      {
+        id: "xarope-da-vovo",
+        type: "unit",
+        code: null,
+        name: "Xarope da Vovó",
+        category: "mercearia",
+        catLabel: "Mercearia & Mel",
+        unitLabel: "Garrafa",
+        unitPrice: 15.00,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/xarope-da-vovo.jpg",
+        icon: "🍯",
+        description: "Composto natural tradicional em garrafa, muito procurado para o alívio e conforto da garganta."
+      },
+      {
+        id: "composto-mel-propolis-abv",
+        type: "unit",
+        code: null,
+        name: "Composto de Mel e Extrato de Própolis ABV",
+        category: "mercearia",
+        catLabel: "Mercearia & Mel",
+        unitLabel: "220g",
+        unitPrice: 19.90,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/composto-mel-propolis-abv.jpg",
+        icon: "🍯",
+        description: "Combinação natural de mel puro com extrato de própolis ABV (220g) para adoçar e fortalecer sua rotina."
+      },
+      {
+        id: "mel-minamel",
+        type: "unit",
+        code: null,
+        name: "Mel Minamel",
+        category: "mercearia",
+        catLabel: "Mercearia & Mel",
+        unitLabel: "250g / 280g",
+        unitPrice: 18.90,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/mel-minamel.jpg",
+        icon: "🍯",
+        description: "Mel silvestre selecionado Minamel (250g/280g), sabor suave e puro para chás, frutas, panquecas e receitas."
+      },
+      {
+        id: "mel-puro-abv-1kg",
+        type: "unit",
+        code: null,
+        name: "Mel Puro ABV",
+        category: "mercearia",
+        catLabel: "Mercearia & Mel",
+        unitLabel: "1kg",
+        unitPrice: 49.90,
+        oldUnitPrice: 55.00,
+        promo: true,
+        image: "imagens/mel-puro-abv-1kg.jpg",
+        icon: "🍯",
+        description: "Promoção especial (de R$ 55,00 por R$ 49,90)! Pote família de 1kg de Mel Puro ABV de altíssima qualidade."
+      },
+      {
+        id: "pasta-amendoim-bombom-caramelo",
+        type: "unit",
+        code: null,
+        name: "Pasta de Amendoim Bombom Caramelo (Power1One)",
+        category: "pastas-doces",
+        catLabel: "Pastas & Doces",
+        unitLabel: "600g",
+        unitPrice: 56.00,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/pasta-amendoim-bombom-caramelo.jpg",
+        icon: "🥜",
+        description: "Pasta de amendoim gourmet Power1One sabor Bombom Caramelo (600g), super cremosa e rica em proteínas."
+      },
+      {
+        id: "pasta-amendoim-beijinho",
+        type: "unit",
+        code: null,
+        name: "Pasta de Amendoim Beijinho (Power1One)",
+        category: "pastas-doces",
+        catLabel: "Pastas & Doces",
+        unitLabel: "500g",
+        unitPrice: 50.00,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/pasta-amendoim-beijinho.jpg",
+        icon: "🥜",
+        description: "Pasta de amendoim Power1One sabor Beijinho (500g), toque irresistível de coco para lanches pré-treino e sobremesas."
+      },
+      {
+        id: "pasta-amendoim-crunchy-zero",
+        type: "unit",
+        code: null,
+        name: "Pasta de Amendoim Integral Crunchy Zero (Santa Helena)",
+        category: "pastas-doces",
+        catLabel: "Pastas & Doces",
+        unitLabel: "500g",
+        unitPrice: 25.00,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/pasta-amendoim-crunchy-zero.jpg",
+        icon: "🥜",
+        description: "Pasta integral crocante Santa Helena (500g) com pedacinhos de amendoim torrado e zero adição de açúcar."
+      },
+      {
+        id: "pasta-amendoim-power1one-1kg",
+        type: "unit",
+        code: null,
+        name: "Pasta de Amendoim Power1One (Pote 1kg)",
+        category: "pastas-doces",
+        catLabel: "Pastas & Doces",
+        unitLabel: "1kg",
+        unitPrice: 32.00,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/pasta-amendoim-power1one-1kg.jpg",
+        icon: "🥜",
+        description: "Pote econômico de 1kg da pasta de amendoim integral Power1One — ótimo custo-benefício para quem consome todo dia."
+      },
+      // --- 11 NOVOS ITENS: COSMÉTICOS NATURAIS E UTENSÍLIOS ---
+      {
+        id: "sabonete-liquido-bio-instinto",
+        type: "unit",
+        code: null,
+        name: "Sabonete Líquido Bio Instinto (Barbatimão / Aroeira / Erva Doce)",
+        category: "cosmeticos",
+        catLabel: "Cosméticos Naturais",
+        unitLabel: "200ml",
+        unitPrice: 15.00,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/sabonete-liquido-bio-instinto.jpg",
+        icon: "🧴",
+        description: "Sabonete líquido suave Bio Instinto (200ml) — escolha entre Barbatimão, Barbatimão e Aroeira ou Erva Doce."
+      },
+      {
+        id: "pomada-canela-de-velho",
+        type: "unit",
+        code: null,
+        name: "Pomada Canela de Velho Bio Instinto",
+        category: "cosmeticos",
+        catLabel: "Cosméticos Naturais",
+        unitLabel: "150g",
+        unitPrice: 15.00,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/pomada-canela-de-velho.jpg",
+        icon: "🌿",
+        description: "Gel/pomada massageadora Canela de Velho Bio Instinto (150g) para relaxamento muscular e conforto corporal."
+      },
+      {
+        id: "creme-sebo-de-carneiro",
+        type: "unit",
+        code: null,
+        name: "Creme Sebo de Carneiro Fashion",
+        category: "cosmeticos",
+        catLabel: "Cosméticos Naturais",
+        unitLabel: "200ml",
+        unitPrice: 15.00,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/creme-sebo-de-carneiro.jpg",
+        icon: "🧴",
+        description: "Hidratação profunda Fashion (200ml) para pés, mãos, cotovelos e áreas ressecadas da pele."
+      },
+      {
+        id: "pomada-fisiofort-plus",
+        type: "unit",
+        code: null,
+        name: "Pomada Massageadora Fisiofort+ Bio Instinto",
+        category: "cosmeticos",
+        catLabel: "Cosméticos Naturais",
+        unitLabel: "150g",
+        unitPrice: 20.00,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/pomada-fisiofort-plus.jpg",
+        icon: "💪",
+        description: "Pomada massageadora Fisiofort+ Bio Instinto (150g) com extratos vegetais para alívio da fadiga muscular."
+      },
+      {
+        id: "pedra-afiar-gp6",
+        type: "unit",
+        code: null,
+        name: "Pedra para Afiar Combinada GP6",
+        category: "cosmeticos",
+        catLabel: "Utensílios de Cozinha",
+        unitLabel: "Unidade",
+        unitPrice: 30.00,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/pedra-afiar-gp6.jpg",
+        icon: "🪨",
+        description: "Pedra dupla face combinada GP6 para manter facas e lâminas de cozinha sempre afiadas com precisão."
+      },
+      {
+        id: "caneca-vidro-duplo-wincy",
+        type: "unit",
+        code: null,
+        name: "Caneca de Vidro Duplo Wincy Casa",
+        category: "cosmeticos",
+        catLabel: "Utensílios & Canecas",
+        unitLabel: "320ml",
+        unitPrice: 30.00,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/caneca-vidro-duplo-wincy.jpg",
+        icon: "☕",
+        description: "Caneca elegante de vidro borossilicato parede dupla (320ml) que mantém chás e cafés quentes sem aquecer a mão."
+      },
+      {
+        id: "caneca-cachorro-hauskraft",
+        type: "unit",
+        code: null,
+        name: "Caneca Cachorro Hauskraft",
+        category: "cosmeticos",
+        catLabel: "Utensílios & Canecas",
+        unitLabel: "Unidade",
+        unitPrice: 30.00,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/caneca-cachorro-hauskraft.jpg",
+        icon: "🐶",
+        description: "Caneca criativa Hauskraft com estampa de cachorro, perfeita para presentear ou tomar seu chá favorito."
+      },
+      {
+        id: "moedor-pimenta-caixa-azul",
+        type: "unit",
+        code: null,
+        name: "Moedor de Pimenta/Sal (Caixa Azul)",
+        category: "cosmeticos",
+        catLabel: "Utensílios de Cozinha",
+        unitLabel: "Unidade",
+        unitPrice: 30.00,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/moedor-pimenta-caixa-azul.jpg",
+        icon: "🧂",
+        description: "Moedor prático para pimenta-do-reino em grão e sal grosso, ideal para moer temperos frescos na hora."
+      },
+      {
+        id: "moedor-pimenta-inox-acrilico",
+        type: "unit",
+        code: null,
+        name: "Moedor de Pimenta/Sal Inox e Acrílico",
+        category: "cosmeticos",
+        catLabel: "Utensílios de Cozinha",
+        unitLabel: "Unidade",
+        unitPrice: 45.00,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/moedor-pimenta-inox-acrilico.jpg",
+        icon: "✨",
+        description: "Moedor premium com acabamento em aço inox e acrílico transparente para servir à mesa com sofisticação."
+      },
+      {
+        id: "caneca-porcelana-cactos",
+        type: "unit",
+        code: null,
+        name: "Caneca de Porcelana Cactos",
+        category: "cosmeticos",
+        catLabel: "Utensílios & Canecas",
+        unitLabel: "Unidade",
+        unitPrice: 25.00,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/caneca-porcelana-cactos.jpg",
+        icon: "🌵",
+        description: "Caneca de porcelana charmosa com tema de cactos para café, chá ou chocolate quente."
+      },
+      {
+        id: "caneca-relevo-geometrico",
+        type: "unit",
+        code: null,
+        name: "Caneca/Copo Relevo Geométrico (Rosa ou Bege)",
+        category: "cosmeticos",
+        catLabel: "Utensílios & Canecas",
+        unitLabel: "Unidade",
+        unitPrice: 20.00,
+        oldUnitPrice: null,
+        promo: false,
+        image: "imagens/caneca-relevo-geometrico.jpg",
+        icon: "☕",
+        description: "Caneca/copo com design moderno em relevo geométrico disponível nas cores Rosa ou Bege."
       }
     ];
 
@@ -2470,7 +3412,19 @@
         "garlic-flakes": { base: "#E6D9BE", grains: ["#F5ECD8", "#CFC0A3", "#FFF8EB", "#B8A88A"], shape: "flake" },
         "white-crystal": { base: "#F0F2F5", grains: ["#FFFFFF", "#DCE1E8", "#E6EBF0", "#CFD6DE"], shape: "dot" },
         "lemon-pepper": { base: "#D9C868", grains: ["#EBDC7F", "#2E2E2B", "#C2B04E", "#4A4A45"], shape: "powder" },
-        "gourmet-mix": { base: "#A37838", grains: ["#587338", "#C43E27", "#EFE3C6", "#D9A438"], shape: "flake" }
+        "gourmet-mix": { base: "#A37838", grains: ["#587338", "#C43E27", "#EFE3C6", "#D9A438"], shape: "flake" },
+        "granola": { base: "#B88446", grains: ["#D6A868", "#7C4E22", "#EFE0C2", "#9C652D"], shape: "flake" },
+        "choc-milk": { base: "#6B3E26", grains: ["#854F32", "#4F2B18", "#9C6140", "#3D1F10"], shape: "round" },
+        "choc-dark": { base: "#382117", grains: ["#4F3022", "#24130C", "#633D2B", "#1A0D08"], shape: "round" },
+        "choc-white": { base: "#F2E6CC", grains: ["#FFF8E8", "#DFCFAF", "#F7EEDB", "#CFC09E"], shape: "round" },
+        "coconut": { base: "#F4F0E8", grains: ["#FFFFFF", "#E6DFD3", "#FAF7F2", "#D9CFC0"], shape: "flake" },
+        "sprinkles-color": { base: "#F2ECE4", grains: ["#E74C3C", "#F1C40F", "#3498DB", "#2ECC71", "#9B59B6", "#E67E22"], shape: "seed" },
+        "cocoa-dark": { base: "#4A2C1D", grains: ["#5E3926", "#361E13", "#704630", "#29160D"], shape: "powder" },
+        "cocoa-mid": { base: "#6E4229", grains: ["#855336", "#57321D", "#996444", "#452615"], shape: "powder" },
+        "cinnamon": { base: "#9C5528", grains: ["#B56836", "#80421B", "#C97B47", "#6B3514"], shape: "powder" },
+        "grape-flour": { base: "#6B3B52", grains: ["#824B65", "#522A3D", "#965C77", "#401F2F"], shape: "powder" },
+        "ginger-powder": { base: "#D1B06B", grains: ["#E3C481", "#B5934E", "#EDD295", "#9C7B3B"], shape: "powder" },
+        "moringa-green": { base: "#4F7836", grains: ["#649147", "#3B5E25", "#78A858", "#2E4A1C"], shape: "powder" }
       };
 
       const pal = palettes[style] || palettes["chimichurri"];
@@ -2549,7 +3503,7 @@
           !q ||
           p.name.toLowerCase().includes(q) ||
           p.description.toLowerCase().includes(q) ||
-          p.code.toLowerCase().includes(q);
+          (p.code && p.code.toLowerCase().includes(q));
         return matchesCat && matchesSearch;
       });
 
@@ -2563,38 +3517,79 @@
       }
 
       grid.innerHTML = filtered.map(p => {
+        const isUnit = p.type === "unit";
+        const hasVariants = Array.isArray(p.variants) && p.variants.length > 0;
         const wIdx = selectedWeights[p.id] || 0;
-        const wOpt = WEIGHT_OPTIONS[wIdx];
-        const finalPrice = +(p.price100g * wOpt.multiplier).toFixed(2);
-        const oldPrice = p.oldPrice100g ? +(p.oldPrice100g * wOpt.multiplier).toFixed(2) : null;
+
+        let finalPrice, oldPrice, unitTag, selectorHtml, mediaFallbackHtml;
+
+        if (isUnit) {
+          if (hasVariants) {
+            const vOpt = p.variants[wIdx] || p.variants[0];
+            finalPrice = vOpt.price;
+            oldPrice = null;
+            unitTag = vOpt.label;
+            selectorHtml = `
+              <div class="weight-selector variants-2">
+                ${p.variants.map((opt, idx) => `
+                  <button type="button" class="weight-btn ${idx === wIdx ? "active" : ""}"
+                          onclick="selectProductWeight('${p.id}', ${idx})">${opt.label}</button>
+                `).join("")}
+              </div>
+            `;
+          } else {
+            finalPrice = p.unitPrice;
+            oldPrice = p.oldUnitPrice || null;
+            unitTag = p.unitLabel || "Unidade";
+            selectorHtml = `<div class="unit-pack-pill">📦 Venda unitária • ${unitTag}</div>`;
+          }
+
+          mediaFallbackHtml = `
+            <div class="unit-emblem" style="display:none;">
+              <span class="emblem-emoji">${p.icon || "🌿"}</span>
+              <span class="emblem-pack">${p.unitLabel || "Unidade"}</span>
+            </div>
+          `;
+        } else {
+          const wOpt = WEIGHT_OPTIONS[wIdx] || WEIGHT_OPTIONS[0];
+          finalPrice = +(p.price100g * wOpt.multiplier).toFixed(2);
+          oldPrice = p.oldPrice100g ? +(p.oldPrice100g * wOpt.multiplier).toFixed(2) : null;
+          unitTag = `pacote ${wOpt.label}`;
+          selectorHtml = `
+            <div class="weight-selector">
+              ${WEIGHT_OPTIONS.map((opt, idx) => `
+                <button type="button" class="weight-btn ${idx === wIdx ? "active" : ""}"
+                        onclick="selectProductWeight('${p.id}', ${idx})">${opt.label}</button>
+              `).join("")}
+            </div>
+          `;
+          mediaFallbackHtml = `<canvas width="220" height="220" data-bowl="${p.bowlStyle}" style="display:none; width:165px; height:165px;"></canvas>`;
+        }
+
+        const badgeText = p.code ? `Cód. #${p.code}` : (p.unitLabel || "Embalado");
 
         return `
           <article class="product-card">
             <div class="product-media" id="media-${p.id}">
-              <span class="product-code">Cód. #${p.code}</span>
+              <span class="product-code">${badgeText}</span>
               ${p.promo ? `<span class="promo-tag">Promoção</span>` : ""}
               <img src="${p.image}" alt="${p.name}" loading="lazy"
-                   onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <canvas width="220" height="220" data-bowl="${p.bowlStyle}" style="display:none; width:165px; height:165px;"></canvas>
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='${isUnit ? "flex" : "block"}';" />
+              ${mediaFallbackHtml}
             </div>
             <div class="product-body">
               <div class="product-cat">${p.catLabel || "Produto Natural"}</div>
               <h3 class="product-title">${p.name}</h3>
               <p class="product-desc">${p.description}</p>
 
-              <div class="weight-selector">
-                ${WEIGHT_OPTIONS.map((opt, idx) => `
-                  <button type="button" class="weight-btn ${idx === wIdx ? "active" : ""}"
-                          onclick="selectProductWeight('${p.id}', ${idx})">${opt.label}</button>
-                `).join("")}
-              </div>
+              ${selectorHtml}
 
               <div class="price-row">
                 <div class="price-box">
                   ${oldPrice ? `<span class="old-price">${formatBRL(oldPrice)}</span>` : ""}
                   <span class="current-price">${formatBRL(finalPrice)}</span>
                 </div>
-                <span class="price-unit">pacote ${wOpt.label}</span>
+                <span class="price-unit">${unitTag}</span>
               </div>
 
               <button type="button" class="add-btn" onclick="addToCart('${p.id}')">
@@ -2617,10 +3612,26 @@
 
     window.addToCart = function(productId) {
       const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
       const wIdx = selectedWeights[productId] || 0;
-      const wOpt = WEIGHT_OPTIONS[wIdx];
-      const unitPrice = +(product.price100g * wOpt.multiplier).toFixed(2);
-      const key = `${product.id}_${wOpt.label}`;
+
+      let label, unitPrice;
+      if (product.type === "unit") {
+        if (Array.isArray(product.variants) && product.variants.length > 0) {
+          const vOpt = product.variants[wIdx] || product.variants[0];
+          label = vOpt.label;
+          unitPrice = vOpt.price;
+        } else {
+          label = product.unitLabel || "Unidade";
+          unitPrice = product.unitPrice;
+        }
+      } else {
+        const wOpt = WEIGHT_OPTIONS[wIdx] || WEIGHT_OPTIONS[0];
+        label = wOpt.label;
+        unitPrice = +(product.price100g * wOpt.multiplier).toFixed(2);
+      }
+
+      const key = `${product.id}_${label}`;
 
       const existing = cart.find(item => item.key === key);
       if (existing) {
@@ -2629,9 +3640,9 @@
         cart.push({
           key,
           id: product.id,
-          code: product.code,
+          code: product.code || "",
           name: product.name,
-          weightLabel: wOpt.label,
+          weightLabel: label,
           unitPrice,
           qty: 1
         });
@@ -2639,7 +3650,7 @@
 
       saveCart();
       renderCart();
-      showToast(`${product.name} (${wOpt.label}) adicionado!`);
+      showToast(`${product.name} (${label}) adicionado!`);
     };
 
     window.changeQty = function(key, delta) {
@@ -2670,7 +3681,7 @@
           <div class="cart-item">
             <div class="cart-item-info">
               <strong>${item.name}</strong>
-              <span>Cód. #${item.code} • Pacote ${item.weightLabel} • ${formatBRL(item.unitPrice)}</span>
+              <span>${item.code ? `Cód. #${item.code} • ` : ""}${item.weightLabel} • ${formatBRL(item.unitPrice)}</span>
             </div>
             <div class="qty-controls">
               <button type="button" class="qty-btn" onclick="changeQty('${item.key}', -1)">-</button>
@@ -2829,7 +3840,7 @@
       const orderId = "ESJ-" + Math.floor(100000 + Math.random() * 900000);
 
       const itemsLines = cart.map(i =>
-        `• ${i.qty}x ${i.name} (${i.weightLabel}) [Cód. #${i.code}] — ${formatBRL(i.unitPrice * i.qty)}`
+        `• ${i.qty}x ${i.name} (${i.weightLabel})${i.code ? ` [Cód. #${i.code}]` : ""} — ${formatBRL(i.unitPrice * i.qty)}`
       ).join("\n");
 
       const cityUf = resolvedAddress ? `${resolvedAddress.localidade}/${resolvedAddress.uf}` : "";
