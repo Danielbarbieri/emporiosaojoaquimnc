@@ -8,6 +8,9 @@
   <meta name="keywords" content="Empório São Joaquim, produtos naturais Santos, produtos a granel Santos, sementes naturais, farinha de chia, semente de abóbora, linhaça dourada, quinoa tricolor, temperos a granel Nova Cintra" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="theme-color" content="#1B3B2B" />
+  <link rel="icon" type="image/png" sizes="192x192" href="imagens/favicon.png" />
+  <link rel="shortcut icon" type="image/png" href="imagens/favicon.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="imagens/favicon.png" />
   <link rel="canonical" href="https://emporiosaojoaquim.com.br/" />
 
   <!-- Open Graph / WhatsApp / Instagram -->
@@ -17,9 +20,11 @@
   <meta property="og:title" content="Empório São Joaquim | Produtos Naturais a Granel em Santos - SP" />
   <meta property="og:description" content="Sementes, farinhas funcionais, grãos e temperos naturais embalados na hora. Entrega em Santos/SP e envio pelos Correios para todo o Brasil." />
   <meta property="og:url" content="https://emporiosaojoaquim.com.br/" />
+  <meta property="og:image" content="https://emporiosaojoaquim.com.br/imagens/logo-emporio.png" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Empório São Joaquim | Produtos Naturais a Granel" />
   <meta name="twitter:description" content="Sementes, farinhas funcionais e grãos a granel em Santos/SP com envio para todo o Brasil." />
+  <meta name="twitter:image" content="https://emporiosaojoaquim.com.br/imagens/logo-emporio.png" />
 
   <!-- Dados Estruturados (Schema.org JSON-LD para Google) -->
   <script type="application/ld+json">
@@ -32,6 +37,8 @@
         "name": "Empório São Joaquim",
         "alternateName": "@emporiosaojoaquimnc",
         "url": "https://emporiosaojoaquim.com.br/",
+        "logo": "https://emporiosaojoaquim.com.br/imagens/logo-emporio.png",
+        "image": "https://emporiosaojoaquim.com.br/imagens/logo-emporio.png",
         "description": "Loja de produtos naturais a granel em Santos/SP especializada em sementes selecionadas, farinhas funcionais, grãos e temperos naturais com entrega local e envio para todo o Brasil.",
         "telephone": "+55-11-98198-6921",
         "priceRange": "$",
@@ -254,15 +261,22 @@
     }
 
     .brand-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--forest) 0%, var(--forest-light) 100%);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: transparent;
       display: grid;
       place-items: center;
-      color: #F7E8C8;
-      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(27, 59, 43, 0.16);
       flex-shrink: 0;
+    }
+
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .brand-text strong {
@@ -1476,9 +1490,9 @@
         flex: 1;
       }
       .brand-icon {
-        width: 36px;
-        height: 36px;
-        border-radius: 10px;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
       }
       .brand-text {
         min-width: 0;
@@ -1614,13 +1628,8 @@
   <header class="navbar">
     <div class="nav-inner">
       <a href="#" class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 2C7.5 6.5 6 11 6 14.5a6 6 0 0 0 12 0C18 11 16.5 6.5 12 2z"/>
-            <path d="M12 8v12"/>
-            <path d="M12 13l3-3"/>
-            <path d="M12 16l-3-3"/>
-          </svg>
+        <div class="brand-icon">
+          <img src="imagens/logo-emporio.png" alt="Logo Empório São Joaquim" width="54" height="54" />
         </div>
         <div class="brand-text">
           <strong>Empório São Joaquim</strong>
@@ -1898,7 +1907,10 @@
   <footer>
     <div class="footer-grid">
       <div>
-        <h4>Empório São Joaquim</h4>
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+          <img src="imagens/logo-emporio.png" alt="Logo Empório São Joaquim" width="48" height="48" style="width:48px; height:48px; border-radius:50%; object-fit:cover; flex-shrink:0;" />
+          <h4 style="margin-bottom:0;">Empório São Joaquim</h4>
+        </div>
         <p>Produtos naturais, sementes selecionadas, farinhas funcionais e temperos a granel com qualidade e procedência.</p>
         <p style="margin-top:8px;">📍 Base operacional: CEP 11080-200 • Santos - SP</p>
       </div>
