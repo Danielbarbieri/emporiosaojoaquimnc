@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     :root {
       --forest: #1B3B2B;
@@ -646,25 +647,23 @@
 </head>
 <body>
 
-  <!-- TELA DE LOGIN -->
+  <!-- TELA DE LOGIN COM GOOGLE -->
   <section class="login-wrap" id="loginView">
     <div class="login-card">
       <img src="imagens/logo-emporio.png" alt="Logo Empório São Joaquim" class="login-logo" />
       <h1>Painel de Pedidos</h1>
       <p class="sub">Área restrita — Empório São Joaquim</p>
 
-      <form id="loginForm">
-        <div class="field-group">
-          <label for="adminPasswordInput">Senha de acesso</label>
-          <input type="password" id="adminPasswordInput" class="input-box" placeholder="Digite sua senha secreta" autocomplete="current-password" required />
-        </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;" id="loginBtn">
-          Entrar no Painel
-        </button>
-      </form>
+      <div id="googleBtnWrap" style="display:flex; justify-content:center; min-height:48px; margin: 6px 0 12px;">
+        <div id="googleSignInButton"></div>
+      </div>
+
+      <p id="loginStatusMsg" style="font-size:0.82rem; color:var(--muted); margin-top:4px;">
+        Entre com sua conta Google autorizada para visualizar os pedidos.
+      </p>
 
       <div class="error-msg" id="loginError"></div>
-      <div style="margin-top:18px;">
+      <div style="margin-top:20px;">
         <a href="./" style="font-size:0.82rem; color:var(--muted); text-decoration:none;">← Voltar para a loja</a>
       </div>
     </div>
@@ -678,7 +677,7 @@
           <img src="imagens/logo-emporio.png" alt="Empório São Joaquim" />
           <div>
             <strong>Painel de Pedidos</strong>
-            <small>Empório São Joaquim • Controle em tempo real</small>
+            <small id="adminUserLabel">Empório São Joaquim • Controle em tempo real</small>
           </div>
         </div>
 
@@ -739,7 +738,9 @@
 
   <script>
     const API_BASE = "https://pagbank-emporio.danielbarbierianalista.workers.dev";
-    const TOKEN_KEY = "esj_admin_token_v1";
+    const GOOGLE_CLIENT_ID = "115112395121-c04d14kl8ej435aqncvpac7joelh9m93.apps.googleusercontent.com";
+    const TOKEN_KEY = "esj_admin_token_v2";
+    const USER_KEY = "esj_admin_user_v2";
 
     const STATUS_META = {
       novo: { label: "Novo", cls: "st-novo" },
@@ -839,15 +840,20 @@
         });
         const data = await res.json().catch(() => ({}));
 
-        if (res.status === 401) {
+        if (res.status === 401 || res.status === 403) {
           setToken("");
-          showLogin(data.error || "Sessão expirada. Digite sua senha novamente.");
+          localStorage.removeItem(USER_KEY);
+          showLogin(data.error || "Sessão expirada. Entre com sua conta Google novamente.");
           return;
         }
 
         if (!res.ok) {
           showToast(data.error || "Erro ao carregar pedidos.");
           return;
+        }
+
+        if (data.user && data.user.email) {
+          document.getElementById("adminUserLabel").textContent = `${data.user.email} • Empório São Joaquim`;
         }
 
         allOrders = Array.isArray(data.orders) ? data.orders : [];
@@ -1150,45 +1156,77 @@
       URL.revokeObjectURL(a.href);
     });
 
-    // Login submit
-    document.getElementById("loginForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById("loginBtn");
+    // Google Sign-In callback
+    async function handleGoogleCredential(response) {
       const errEl = document.getElementById("loginError");
-      const password = document.getElementById("adminPasswordInput").value;
+      const statusEl = document.getElementById("loginStatusMsg");
       errEl.style.display = "none";
-      btn.disabled = true;
-      btn.textContent = "Verificando...";
+      statusEl.textContent = "Verificando conta Google...";
 
       try {
-        const res = await fetch(`${API_BASE}/admin/login`, {
+        const res = await fetch(`${API_BASE}/admin/google-login`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ password })
+          body: JSON.stringify({ credential: response?.credential || "" })
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.token) {
-          errEl.textContent = data.error || "Senha incorreta.";
+          statusEl.textContent = "Entre com sua conta Google autorizada para visualizar os pedidos.";
+          errEl.textContent = data.error || "Não foi possível autenticar com o Google.";
           errEl.style.display = "block";
           return;
         }
         setToken(data.token);
-        document.getElementById("adminPasswordInput").value = "";
+        if (data.user) {
+          localStorage.setItem(USER_KEY, JSON.stringify(data.user));
+          document.getElementById("adminUserLabel").textContent = `${data.user.email} • Empório São Joaquim`;
+        }
         showApp();
         await loadOrders();
       } catch {
+        statusEl.textContent = "Entre com sua conta Google autorizada para visualizar os pedidos.";
         errEl.textContent = "Não foi possível conectar ao servidor. Tente novamente.";
         errEl.style.display = "block";
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Entrar no Painel";
       }
-    });
+    }
+
+    function initGoogleSignIn(attempt = 0) {
+      if (window.google && window.google.accounts && window.google.accounts.id) {
+        window.google.accounts.id.initialize({
+          client_id: GOOGLE_CLIENT_ID,
+          callback: handleGoogleCredential,
+          auto_select: false
+        });
+        const target = document.getElementById("googleSignInButton");
+        if (target) {
+          target.innerHTML = "";
+          window.google.accounts.id.renderButton(target, {
+            type: "standard",
+            theme: "outline",
+            size: "large",
+            text: "signin_with",
+            shape: "pill",
+            locale: "pt-BR",
+            width: 300
+          });
+        }
+      } else if (attempt < 40) {
+        setTimeout(() => initGoogleSignIn(attempt + 1), 150);
+      } else {
+        document.getElementById("loginStatusMsg").textContent =
+          "Não foi possível carregar o botão do Google. Recarregue a página.";
+      }
+    }
 
     document.getElementById("logoutBtn").addEventListener("click", () => {
       setToken("");
+      localStorage.removeItem(USER_KEY);
       allOrders = [];
+      if (window.google && window.google.accounts && window.google.accounts.id) {
+        window.google.accounts.id.disableAutoSelect();
+      }
       showLogin();
+      initGoogleSignIn();
     });
 
     document.getElementById("refreshBtn").addEventListener("click", () => loadOrders(false));
@@ -1208,6 +1246,14 @@
     });
 
     // Boot
+    try {
+      const savedUser = JSON.parse(localStorage.getItem(USER_KEY) || "null");
+      if (savedUser && savedUser.email) {
+        document.getElementById("adminUserLabel").textContent = `${savedUser.email} • Empório São Joaquim`;
+      }
+    } catch {}
+
+    initGoogleSignIn();
     if (getToken()) {
       showApp();
       loadOrders();
