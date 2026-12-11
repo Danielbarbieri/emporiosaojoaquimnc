@@ -12,6 +12,7 @@
   <link rel="shortcut icon" type="image/png" href="imagens/favicon.png" />
   <link rel="apple-touch-icon" sizes="192x192" href="imagens/favicon.png" />
   <link rel="canonical" href="https://emporiosaojoaquim.com.br/" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 
   <!-- Open Graph / WhatsApp / Instagram -->
   <meta property="og:type" content="website" />
@@ -1254,26 +1255,94 @@
 
     .payment-methods {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 8px;
       margin-top: 8px;
     }
 
     .pay-tab {
-      padding: 10px 6px;
+      padding: 10px 8px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--cream);
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 600;
       text-align: center;
       cursor: pointer;
+      transition: all 0.15s;
     }
 
     .pay-tab.active {
       background: var(--forest);
       color: #fff;
       border-color: var(--forest);
+    }
+
+    .pay-tab.disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+
+    .delivery-sub-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: none;
+    }
+
+    .delivery-sub-box.open {
+      display: block;
+    }
+
+    .pix-qr-panel {
+      display: none;
+      margin-top: 14px;
+      padding: 16px;
+      background: #F0FAF4;
+      border: 1.5px solid #B6DFC8;
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    .pix-qr-panel.open {
+      display: block;
+    }
+
+    .pix-qr-frame {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid #D5E8DC;
+      margin: 10px auto;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pix-qr-frame img,
+    .pix-qr-frame canvas {
+      display: block;
+      width: 210px !important;
+      height: 210px !important;
+    }
+
+    .pix-code-box {
+      background: #FFFFFF;
+      border: 1px solid #D5E8DC;
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.72rem;
+      color: var(--forest-dark);
+      word-break: break-all;
+      text-align: left;
+      max-height: 76px;
+      overflow-y: auto;
+      margin: 8px 0 10px;
     }
 
     .drawer-footer {
@@ -1834,12 +1903,27 @@
           </div>
         </div>
 
-        <label style="font-size:0.8rem; font-weight:600; color:var(--muted);">Forma de pagamento via PagBank / PagSeguro:</label>
+        <label style="font-size:0.8rem; font-weight:600; color:var(--muted);">Forma de pagamento:</label>
         <div class="payment-methods" id="paymentTabs">
-          <button type="button" class="pay-tab active" data-method="Pix (PagSeguro)">Pix</button>
-          <button type="button" class="pay-tab" data-method="Cartão de Crédito (PagSeguro)">Cartão</button>
-          <button type="button" class="pay-tab" data-method="Boleto / Link PagSeguro">Boleto</button>
+          <button type="button" class="pay-tab active" data-method="Pix Direto">⚡ Pix Direto (QR)</button>
+          <button type="button" class="pay-tab" id="payOnDeliveryTab" data-method="Pagamento na Entrega">🤝 Na Entrega / Retirada</button>
+          <button type="button" class="pay-tab" data-method="Cartão de Crédito (PagSeguro)">💳 Cartão (PagBank)</button>
+          <button type="button" class="pay-tab" data-method="Boleto / Link PagSeguro">📄 Boleto (PagBank)</button>
         </div>
+
+        <div class="delivery-sub-box" id="deliverySubOptions">
+          <label for="deliveryPaySelect" style="display:block; font-size:0.78rem; font-weight:700; color:var(--forest); margin-bottom:6px;">Como prefere pagar na entrega ou retirada?</label>
+          <select id="deliveryPaySelect" class="input-field" style="background:#fff; margin-bottom:8px;">
+            <option value="Dinheiro">Dinheiro</option>
+            <option value="Cartão na Maquininha (Débito)">Cartão na Maquininha (Débito)</option>
+            <option value="Cartão na Maquininha (Crédito)">Cartão na Maquininha (Crédito)</option>
+            <option value="Vale-Alimentação / Refeição">Vale-Alimentação / Refeição</option>
+          </select>
+          <input type="text" id="cashChangeInput" class="input-field" style="background:#fff;" placeholder="Precisa de troco para quanto? (opcional)" />
+        </div>
+        <small id="deliveryPayHint" style="display:none; margin-top:6px; font-size:0.75rem; color:var(--muted);">
+          Pagamento na entrega disponível apenas para Retirada, Santos e Baixada Santista.
+        </small>
       </div>
     </div>
 
@@ -1874,6 +1958,20 @@
       <p style="font-size:0.88rem; color:var(--muted);" id="modalSubtitle">
         Confira o resumo abaixo e envie para o atendimento da Cintia Costa receber a confirmação e o link seguro do PagBank / PagSeguro.
       </p>
+
+      <div id="pixQrPanel" class="pix-qr-panel">
+        <div style="font-size:0.8rem; font-weight:700; color:var(--success); text-transform:uppercase; letter-spacing:0.04em;">⚡ Pix Direto — Taxa Zero</div>
+        <div style="font-size:1.25rem; font-weight:800; color:var(--forest); margin-top:4px;" id="pixAmountLabel">R$ 0,00</div>
+        <div class="pix-qr-frame" id="pixQrContainer"></div>
+        <div style="font-size:0.78rem; color:var(--muted);" id="pixKeyInfo"></div>
+        <div class="pix-code-box" id="pixPayloadText"></div>
+        <button type="button" id="copyPixCodeBtn" class="btn-primary" style="width:100%; background:var(--forest);">
+          📋 Copiar Código Pix Copia e Cola
+        </button>
+        <p style="font-size:0.76rem; color:var(--muted); margin-top:8px;">
+          Após pagar no app do seu banco, clique abaixo para enviar o pedido e o comprovante no WhatsApp da Cintia.
+        </p>
+      </div>
 
       <div id="apiPaymentBox" style="display:none; margin-top:12px; padding:12px; background:#E8F5EE; border-radius:10px; font-size:0.86rem;"></div>
 
@@ -1947,6 +2045,12 @@
       whatsappNumber: "5511981986921",
       originCep: "11080200",
       instagramUrl: "https://www.instagram.com/emporiosaojoaquimnc",
+      pix: {
+        key: "emporiosaojoaquimnovacintra@gmail.com",
+        keyLabel: "E-mail: emporiosaojoaquimnovacintra@gmail.com",
+        merchantName: "EMPORIO SAO JOAQUIM",
+        merchantCity: "SANTOS"
+      },
       pagbankWorkerUrl: "https://pagbank-emporio.danielbarbierianalista.workers.dev/create-order", // Worker PagBank em produção
       pagbankDirectLink: "" // Opcional: link geral de pagamento PagBank se desejar redirecionar
     };
@@ -5172,7 +5276,117 @@
     let shippingOptions = [];
     let selectedShipping = null;
     let resolvedAddress = null;
-    let selectedPaymentMethod = "Pix (PagSeguro)";
+    let selectedPaymentMethod = "Pix Direto";
+    let currentPixPayload = "";
+    const LOCAL_SHIPPING_IDS = ["retirada", "local-santos", "baixada"];
+
+    // Gerador oficial de Pix BR Code (EMVCo / Banco Central + CRC16-CCITT)
+    function crc16CCITT(str) {
+      let crc = 0xFFFF;
+      for (let i = 0; i < str.length; i++) {
+        crc ^= str.charCodeAt(i) << 8;
+        for (let j = 0; j < 8; j++) {
+          crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
+          crc &= 0xFFFF;
+        }
+      }
+      return crc.toString(16).toUpperCase().padStart(4, "0");
+    }
+
+    function emvField(id, value) {
+      const str = String(value ?? "");
+      return id + String(str.length).padStart(2, "0") + str;
+    }
+
+    function sanitizePixText(str, maxLen) {
+      return String(str || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^A-Za-z0-9 ]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim()
+        .toUpperCase()
+        .slice(0, maxLen);
+    }
+
+    function generatePixPayload({ key, merchantName, merchantCity, amount, txid }) {
+      const cleanKey = String(key || "").trim();
+      const name = sanitizePixText(merchantName || "EMPORIO SAO JOAQUIM", 25) || "EMPORIO SAO JOAQUIM";
+      const city = sanitizePixText(merchantCity || "SANTOS", 15) || "SANTOS";
+      const cleanTxid = String(txid || "***").replace(/[^A-Za-z0-9]/g, "").slice(0, 25) || "***";
+
+      const gui = emvField("00", "br.gov.bcb.pix");
+      const keyField = emvField("01", cleanKey);
+      const merchantAccount = emvField("26", gui + keyField);
+
+      let payload =
+        emvField("00", "01") +
+        merchantAccount +
+        emvField("52", "0000") +
+        emvField("53", "986");
+
+      if (Number(amount) > 0) {
+        payload += emvField("54", Number(amount).toFixed(2));
+      }
+
+      payload +=
+        emvField("58", "BR") +
+        emvField("59", name) +
+        emvField("60", city) +
+        emvField("62", emvField("05", cleanTxid)) +
+        "6304";
+
+      return payload + crc16CCITT(payload);
+    }
+
+    function renderPixQrCode(payloadText) {
+      const container = document.getElementById("pixQrContainer");
+      container.innerHTML = "";
+      if (typeof window.QRCode === "function") {
+        try {
+          new window.QRCode(container, {
+            text: payloadText,
+            width: 210,
+            height: 210,
+            colorDark: "#12291E",
+            colorLight: "#FFFFFF",
+            correctLevel: window.QRCode.CorrectLevel.M
+          });
+          return;
+        } catch (e) {
+          console.warn("QRCode.js fallback:", e);
+        }
+      }
+      const img = document.createElement("img");
+      img.alt = "QR Code Pix Empório São Joaquim";
+      img.src = `https://api.qrserver.com/v1/create-qr-code/?size=210x210&margin=6&data=${encodeURIComponent(payloadText)}`;
+      container.appendChild(img);
+    }
+
+    function updatePaymentAvailability() {
+      const deliveryTab = document.getElementById("payOnDeliveryTab");
+      const subBox = document.getElementById("deliverySubOptions");
+      const hint = document.getElementById("deliveryPayHint");
+      const allowDelivery = !selectedShipping || LOCAL_SHIPPING_IDS.includes(selectedShipping.id);
+
+      if (!allowDelivery) {
+        deliveryTab.classList.add("disabled");
+        deliveryTab.setAttribute("aria-disabled", "true");
+        hint.style.display = "block";
+        if (selectedPaymentMethod === "Pagamento na Entrega") {
+          selectedPaymentMethod = "Pix Direto";
+          document.querySelectorAll(".pay-tab").forEach(t => {
+            t.classList.toggle("active", t.dataset.method === "Pix Direto");
+          });
+          subBox.classList.remove("open");
+          showToast("Para Correios, selecionamos Pix Direto automaticamente.");
+        }
+      } else {
+        deliveryTab.classList.remove("disabled");
+        deliveryTab.removeAttribute("aria-disabled");
+        hint.style.display = "none";
+      }
+    }
 
     // Helpers
     const formatBRL = (val) => val.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -5647,6 +5861,7 @@
 
         selectedShipping = shippingOptions[isSantos ? 1 : 0];
         renderShippingOptions();
+        updatePaymentAvailability();
         renderCart();
       } catch (err) {
         addrPreview.textContent = "Não foi possível consultar o CEP agora. Tente novamente.";
@@ -5670,6 +5885,7 @@
     window.selectShipping = function(id) {
       selectedShipping = shippingOptions.find(o => o.id === id) || null;
       renderShippingOptions();
+      updatePaymentAvailability();
       renderCart();
     };
 
@@ -5699,8 +5915,22 @@
         return;
       }
 
+      if (selectedPaymentMethod === "Pagamento na Entrega" && !LOCAL_SHIPPING_IDS.includes(selectedShipping.id)) {
+        showToast("Pagamento na entrega só está disponível para Retirada, Santos ou Baixada Santista.");
+        return;
+      }
+
       const { subtotal, discount, shippingCost, total } = getTotals();
       const orderId = "ESJ-" + Math.floor(100000 + Math.random() * 900000);
+
+      let paymentDisplay = selectedPaymentMethod;
+      if (selectedPaymentMethod === "Pix Direto") {
+        paymentDisplay = "Pix Direto (QR Code — Chave E-mail)";
+      } else if (selectedPaymentMethod === "Pagamento na Entrega") {
+        const subMethod = document.getElementById("deliveryPaySelect").value;
+        const changeVal = document.getElementById("cashChangeInput").value.trim();
+        paymentDisplay = `Na Entrega / Retirada — ${subMethod}` + (subMethod === "Dinheiro" && changeVal ? ` (Troco para ${changeVal})` : "");
+      }
 
       const itemsLines = cart.map(i =>
         `• ${i.qty}x ${i.name} (${i.weightLabel})${i.code ? ` [Cód. #${i.code}]` : ""} — ${formatBRL(i.unitPrice * i.qty)}`
@@ -5724,48 +5954,95 @@ ${itemsLines}
 ${discount > 0 ? `*Desconto (EMPORIO10):* -${formatBRL(discount)}
 ` : ""}*Entrega:* ${selectedShipping.label} (${shippingCost === 0 ? "Grátis" : formatBRL(shippingCost)})
 *Endereço:* ${fullAddress}
-*Pagamento:* ${selectedPaymentMethod}
+*Pagamento:* ${paymentDisplay}
 *TOTAL A PAGAR:* ${formatBRL(total)}`;
 
       document.getElementById("orderSummaryText").textContent = summaryText;
       const waUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(summaryText)}`;
       document.getElementById("sendWhatsappOrderBtn").href = waUrl;
 
+      const pixPanel = document.getElementById("pixQrPanel");
+      const apiBox = document.getElementById("apiPaymentBox");
+      const modalSubtitle = document.getElementById("modalSubtitle");
+
+      const isPixDireto = selectedPaymentMethod === "Pix Direto";
+      const isDeliveryPay = selectedPaymentMethod === "Pagamento na Entrega";
+
+      if (isPixDireto) {
+        currentPixPayload = generatePixPayload({
+          key: STORE_CONFIG.pix.key,
+          merchantName: STORE_CONFIG.pix.merchantName,
+          merchantCity: STORE_CONFIG.pix.merchantCity,
+          amount: total,
+          txid: orderId.replace(/[^A-Za-z0-9]/g, "")
+        });
+        document.getElementById("pixAmountLabel").textContent = formatBRL(total);
+        document.getElementById("pixKeyInfo").textContent = `Favorecido: ${STORE_CONFIG.storeName} • ${STORE_CONFIG.pix.keyLabel}`;
+        document.getElementById("pixPayloadText").textContent = currentPixPayload;
+        renderPixQrCode(currentPixPayload);
+        pixPanel.classList.add("open");
+        modalSubtitle.textContent = "Escaneie o QR Code Pix abaixo ou copie o código Copia e Cola. Depois, envie o resumo no WhatsApp da Cintia com o comprovante.";
+      } else {
+        currentPixPayload = "";
+        pixPanel.classList.remove("open");
+        modalSubtitle.textContent = isDeliveryPay
+          ? "Seu pedido foi registrado! Envie o resumo abaixo no WhatsApp da Cintia Costa para combinar a entrega ou retirada."
+          : "Confira o resumo abaixo para concluir o pagamento seguro no PagBank / PagSeguro e confirmar com a Cintia Costa.";
+      }
+
       closeDrawer();
       document.getElementById("orderModal").classList.add("open");
 
-      // PagBank Worker API call (Cloudflare Worker em produção)
-      const apiBox = document.getElementById("apiPaymentBox");
+      // Registra o pedido no Cloudflare Worker (salva no painel /admin.html; gera PagBank quando Cartão/Boleto)
       if (STORE_CONFIG.pagbankWorkerUrl) {
-        apiBox.style.display = "block";
-        apiBox.textContent = "⏳ Gerando link oficial de pagamento no PagBank / PagSeguro...";
-        try {
-          const resp = await fetch(STORE_CONFIG.pagbankWorkerUrl, {
+        if (isPixDireto || isDeliveryPay) {
+          apiBox.style.display = "none";
+          fetch(STORE_CONFIG.pagbankWorkerUrl, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               reference_id: orderId,
+              skip_pagbank: true,
               customer: { name, phone },
               items: cart,
               shipping: { label: selectedShipping.label, cost: shippingCost, cep, address: fullAddress },
               coupon: couponApplied ? "EMPORIO10" : null,
-              payment_method: selectedPaymentMethod,
+              payment_method: paymentDisplay,
               total_amount_cents: Math.round(total * 100),
               summary_text: summaryText
             })
-          });
-          const pgData = await resp.json().catch(() => ({}));
-          if (resp.ok && pgData.checkout_url) {
-            apiBox.innerHTML = `✅ <strong>Cobrança oficial PagBank gerada!</strong><br><a href="${pgData.checkout_url}" target="_blank" rel="noopener" class="btn-primary" style="display:inline-flex; margin-top:10px; width:100%; justify-content:center;">Pagar agora no PagBank (Pix, Cartão ou Boleto)</a>`;
-          } else if (resp.ok && pgData.qr_code_text) {
-            apiBox.innerHTML = `✅ <strong>Pix PagSeguro gerado!</strong> Código Copia e Cola:<br><code style="word-break:break-all; font-size:0.76rem;">${pgData.qr_code_text}</code>`;
-          } else {
-            console.warn("PagBank Worker response:", resp.status, pgData);
-            apiBox.textContent = "Não foi possível gerar o link automático agora. Envie o pedido no WhatsApp abaixo para receber o link seguro PagBank.";
+          }).catch((e) => console.warn("Order register error:", e));
+        } else {
+          apiBox.style.display = "block";
+          apiBox.textContent = "⏳ Gerando link oficial de pagamento no PagBank / PagSeguro...";
+          try {
+            const resp = await fetch(STORE_CONFIG.pagbankWorkerUrl, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                reference_id: orderId,
+                customer: { name, phone },
+                items: cart,
+                shipping: { label: selectedShipping.label, cost: shippingCost, cep, address: fullAddress },
+                coupon: couponApplied ? "EMPORIO10" : null,
+                payment_method: paymentDisplay,
+                total_amount_cents: Math.round(total * 100),
+                summary_text: summaryText
+              })
+            });
+            const pgData = await resp.json().catch(() => ({}));
+            if (resp.ok && pgData.checkout_url) {
+              apiBox.innerHTML = `✅ <strong>Cobrança oficial PagBank gerada!</strong><br><a href="${pgData.checkout_url}" target="_blank" rel="noopener" class="btn-primary" style="display:inline-flex; margin-top:10px; width:100%; justify-content:center;">Pagar agora no PagBank (Cartão, Pix ou Boleto)</a>`;
+            } else if (resp.ok && pgData.qr_code_text) {
+              apiBox.innerHTML = `✅ <strong>Pix PagSeguro gerado!</strong> Código Copia e Cola:<br><code style="word-break:break-all; font-size:0.76rem;">${pgData.qr_code_text}</code>`;
+            } else {
+              console.warn("PagBank Worker response:", resp.status, pgData);
+              apiBox.textContent = "Não foi possível gerar o link automático agora. Envie o pedido no WhatsApp abaixo para receber o link seguro PagBank.";
+            }
+          } catch (e) {
+            console.warn("PagBank Worker network error:", e);
+            apiBox.textContent = "Finalize enviando o pedido no WhatsApp abaixo para receber o link seguro PagBank.";
           }
-        } catch (e) {
-          console.warn("PagBank Worker network error:", e);
-          apiBox.textContent = "Finalize enviando o pedido no WhatsApp abaixo para receber o link seguro PagBank.";
         }
       } else {
         apiBox.style.display = "none";
@@ -5826,10 +6103,26 @@ ${discount > 0 ? `*Desconto (EMPORIO10):* -${formatBRL(discount)}
     document.getElementById("calcShippingBtn").addEventListener("click", calculateShipping);
 
     document.getElementById("paymentTabs").addEventListener("click", (e) => {
-      if (!e.target.classList.contains("pay-tab")) return;
+      const tab = e.target.closest(".pay-tab");
+      if (!tab) return;
+      if (tab.classList.contains("disabled")) {
+        showToast("Pagamento na entrega só está disponível para Retirada, Santos ou Baixada Santista.");
+        return;
+      }
       document.querySelectorAll(".pay-tab").forEach(t => t.classList.remove("active"));
-      e.target.classList.add("active");
-      selectedPaymentMethod = e.target.dataset.method;
+      tab.classList.add("active");
+      selectedPaymentMethod = tab.dataset.method;
+      const subBox = document.getElementById("deliverySubOptions");
+      subBox.classList.toggle("open", selectedPaymentMethod === "Pagamento na Entrega");
+    });
+
+    document.getElementById("deliveryPaySelect").addEventListener("change", (e) => {
+      document.getElementById("cashChangeInput").style.display = e.target.value === "Dinheiro" ? "block" : "none";
+    });
+
+    document.getElementById("copyPixCodeBtn").addEventListener("click", () => {
+      if (!currentPixPayload) return;
+      navigator.clipboard.writeText(currentPixPayload).then(() => showToast("Código Pix Copia e Cola copiado!"));
     });
 
     document.getElementById("finishOrderBtn").addEventListener("click", finalizeOrder);

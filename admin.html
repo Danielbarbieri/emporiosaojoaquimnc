@@ -940,9 +940,13 @@
         const waLink = buildWhatsAppCustomerLink(o);
         const pgBadge = o.pagbank_status === "PAID"
           ? `<span style="color:var(--success); font-weight:700;">• PagBank: PAGO</span>`
-          : (o.pagbank_checkout_url
-              ? `<a href="${escapeHtml(o.pagbank_checkout_url)}" target="_blank" rel="noopener" style="color:var(--blue); font-weight:700; text-decoration:underline;">Abrir link PagBank</a>`
-              : `<span style="color:var(--muted);">• Link via WhatsApp</span>`);
+          : (o.pagbank_status === "PIX_DIRETO"
+              ? `<span style="color:var(--success); font-weight:700;">• Pix Direto (QR Code)</span>`
+              : (o.pagbank_status === "PAGAMENTO_ENTREGA"
+                  ? `<span style="color:var(--blue); font-weight:700;">• Na Entrega / Retirada</span>`
+                  : (o.pagbank_checkout_url
+                      ? `<a href="${escapeHtml(o.pagbank_checkout_url)}" target="_blank" rel="noopener" style="color:var(--blue); font-weight:700; text-decoration:underline;">Abrir link PagBank</a>`
+                      : `<span style="color:var(--muted);">• Link via WhatsApp</span>`)));
 
         const itemsHtml = items.map((it) => `
           <div class="pick-row">
