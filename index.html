@@ -5343,10 +5343,11 @@ ${discount > 0 ? `*Desconto (EMPORIO10):* -${formatBRL(discount)}
               reference_id: orderId,
               customer: { name, phone },
               items: cart,
-              shipping: { label: selectedShipping.label, cost: shippingCost, cep },
+              shipping: { label: selectedShipping.label, cost: shippingCost, cep, address: fullAddress },
               coupon: couponApplied ? "EMPORIO10" : null,
               payment_method: selectedPaymentMethod,
-              total_amount_cents: Math.round(total * 100)
+              total_amount_cents: Math.round(total * 100),
+              summary_text: summaryText
             })
           });
           const pgData = await resp.json().catch(() => ({}));

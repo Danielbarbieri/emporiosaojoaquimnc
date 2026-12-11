@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel de Pedidos | Empório São Joaquim</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#1B3B2B" />
+  <link rel="icon" type="image/png" sizes="192x192" href="imagens/favicon.png" />
+  <link rel="shortcut icon" type="image/png" href="imagens/favicon.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="imagens/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest: #1B3B2B;
+      --forest-dark: #12291E;
+      --forest-light: #2B5740;
+      --terracotta: #C86D51;
+      --terracotta-dark: #A9543A;
+      --turmeric: #D49A2A;
+      --cream: #FAF6EF;
+      --linen: #F1EAE0;
+      --card: #FFFFFF;
+      --ink: #1E2420;
+      --muted: #5C6660;
+      --border: #E2D9CC;
+      --success: #1F7A4C;
+      --danger: #C0392B;
+      --blue: #1E5F9E;
+      --purple: #6D3FA6;
+      --shadow-sm: 0 4px 14px rgba(27, 59, 43, 0.06);
+      --shadow-md: 0 12px 28px rgba(27, 59, 43, 0.10);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Fraunces', Georgia, serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* LOGIN SCREEN */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at 80% 20%, rgba(212, 154, 42, 0.14), transparent 45%),
+                  radial-gradient(circle at 15% 85%, rgba(27, 59, 43, 0.10), transparent 45%),
+                  var(--cream);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 410px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .login-logo {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 14px;
+      display: block;
+      box-shadow: 0 6px 18px rgba(27, 59, 43, 0.16);
+    }
+
+    .login-card h1 {
+      font-size: 1.55rem;
+      color: var(--forest);
+      margin-bottom: 4px;
+    }
+
+    .login-card p.sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .field-group {
+      text-align: left;
+      margin-bottom: 14px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 6px;
+    }
+
+    .input-box {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--cream);
+      font-family: inherit;
+      font-size: 0.96rem;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .input-box:focus {
+      border-color: var(--forest);
+      background: #fff;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.18s;
+    }
+
+    .btn-primary {
+      background: var(--forest);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--forest-light); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-accent {
+      background: var(--terracotta);
+      color: #fff;
+    }
+    .btn-accent:hover { background: var(--terracotta-dark); }
+
+    .btn-wa {
+      background: #25D366;
+      color: #fff;
+    }
+    .btn-wa:hover { background: #1EBE5B; }
+
+    .btn-outline {
+      background: var(--card);
+      color: var(--forest);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: var(--linen); border-color: var(--forest); }
+
+    .btn-danger-ghost {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid rgba(192, 57, 43, 0.25);
+    }
+    .btn-danger-ghost:hover { background: rgba(192, 57, 43, 0.08); }
+
+    .btn-sm {
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      border-radius: 10px;
+    }
+
+    .error-msg {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #FDEDEC;
+      color: var(--danger);
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    /* ADMIN APP */
+    .admin-app { display: none; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 246, 239, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .topbar-brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 3px 10px rgba(27, 59, 43, 0.14);
+    }
+
+    .topbar-brand strong {
+      display: block;
+      font-family: 'Fraunces', serif;
+      font-size: 1.15rem;
+      color: var(--forest);
+      line-height: 1.1;
+    }
+
+    .topbar-brand small {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--success);
+      background: #E8F5EE;
+      padding: 6px 11px;
+      border-radius: 999px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 22px 18px 60px;
+    }
+
+    /* KPI CARDS */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-val {
+      font-family: 'Fraunces', serif;
+      font-size: 1.75rem;
+      color: var(--forest);
+      line-height: 1.1;
+    }
+
+    .kpi-card.highlight {
+      background: linear-gradient(135deg, var(--forest) 0%, var(--forest-light) 100%);
+      border-color: var(--forest);
+    }
+    .kpi-card.highlight .kpi-label { color: #F7D488; }
+    .kpi-card.highlight .kpi-val { color: #fff; }
+
+    /* FILTERS BAR */
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill:hover { border-color: var(--forest); }
+    .pill.active {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      justify-content: flex-end;
+      min-width: 240px;
+    }
+
+    .search-input {
+      flex: 1;
+      max-width: 310px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      font-family: inherit;
+      font-size: 0.86rem;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--forest); background: #fff; }
+
+    /* ORDER CARDS */
+    .orders-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .order-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .order-head {
+      padding: 14px 18px;
+      background: #FCF9F4;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .order-id-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .order-id {
+      font-family: 'Fraunces', serif;
+      font-size: 1.15rem;
+      color: var(--forest);
+      font-weight: 700;
+    }
+
+    .order-date {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .st-novo { background: #FEF3DC; color: #9A6408; }
+    .st-pago { background: #E3F6EC; color: #16653D; }
+    .st-separando { background: #E6F0FA; color: #1A528C; }
+    .st-enviado { background: #F1E9FA; color: #5D2E91; }
+    .st-concluido { background: #E9EFEA; color: #1B3B2B; }
+    .st-cancelado { background: #FDECEB; color: #A93226; }
+
+    .order-total-pill {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--forest);
+    }
+
+    .order-body {
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 18px;
+    }
+
+    .info-box {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 0.86rem;
+    }
+
+    .info-box h4 {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--terracotta);
+      margin-bottom: 8px;
+    }
+
+    .info-line {
+      margin-bottom: 6px;
+    }
+
+    .info-line strong {
+      color: var(--forest);
+    }
+
+    /* PICKING LIST */
+    .items-box {
+      background: #FFFDF9;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+    }
+
+    .items-box h4 {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--forest);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .pick-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.86rem;
+    }
+
+    .pick-row:last-child { border-bottom: none; }
+
+    .pick-main {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .code-tag {
+      background: var(--forest);
+      color: #F7E8C8;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .qty-tag {
+      background: var(--linen);
+      color: var(--forest);
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+    }
+
+    .totals-mini {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: flex-end;
+    }
+
+    .order-foot {
+      padding: 12px 18px 16px;
+      border-top: 1px solid var(--border);
+      background: #FCF9F4;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .status-select {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--forest);
+      background: #fff;
+      color: var(--forest);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .notes-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .notes-input {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.83rem;
+      outline: none;
+    }
+    .notes-input:focus { border-color: var(--forest); }
+
+    .empty-state {
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 18px;
+      padding: 48px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty-state h3 {
+      color: var(--forest);
+      margin-bottom: 6px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--forest-dark);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      z-index: 200;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.22s;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 860px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .order-body { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .topbar-inner { padding: 10px 14px; }
+      .container { padding: 16px 12px 50px; }
+      .kpi-val { font-size: 1.45rem; }
+      .toolbar-right { width: 100%; justify-content: stretch; }
+      .search-input { max-width: none; }
+      .actions-row { flex-direction: column; align-items: stretch; }
+      .notes-row { flex-direction: column; align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TELA DE LOGIN -->
+  <section class="login-wrap" id="loginView">
+    <div class="login-card">
+      <img src="imagens/logo-emporio.png" alt="Logo Empório São Joaquim" class="login-logo" />
+      <h1>Painel de Pedidos</h1>
+      <p class="sub">Área restrita — Empório São Joaquim</p>
+
+      <form id="loginForm">
+        <div class="field-group">
+          <label for="adminPasswordInput">Senha de acesso</label>
+          <input type="password" id="adminPasswordInput" class="input-box" placeholder="Digite sua senha secreta" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="loginBtn">
+          Entrar no Painel
+        </button>
+      </form>
+
+      <div class="error-msg" id="loginError"></div>
+      <div style="margin-top:18px;">
+        <a href="./" style="font-size:0.82rem; color:var(--muted); text-decoration:none;">← Voltar para a loja</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAINEL PRINCIPAL -->
+  <div class="admin-app" id="adminApp">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-brand">
+          <img src="imagens/logo-emporio.png" alt="Empório São Joaquim" />
+          <div>
+            <strong>Painel de Pedidos</strong>
+            <small>Empório São Joaquim • Controle em tempo real</small>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <span class="live-pill" id="lastSyncLabel"><span class="live-dot"></span> Atualizado agora</span>
+          <button type="button" class="btn btn-outline btn-sm" id="refreshBtn">Atualizar</button>
+          <a href="./" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Ver Loja</a>
+          <button type="button" class="btn btn-danger-ghost btn-sm" id="logoutBtn">Sair</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- KPIs -->
+      <section class="kpi-grid">
+        <div class="kpi-card highlight">
+          <div class="kpi-label">Aguardando Separação</div>
+          <div class="kpi-val" id="kpiPending">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Pedidos Hoje</div>
+          <div class="kpi-val" id="kpiTodayOrders">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Faturamento Hoje</div>
+          <div class="kpi-val" id="kpiTodayRevenue">R$ 0,00</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Total Registrado</div>
+          <div class="kpi-val" id="kpiTotal">0</div>
+        </div>
+      </section>
+
+      <!-- Filtros e Busca -->
+      <section class="toolbar">
+        <div class="pills" id="statusFilters">
+          <button class="pill active" data-status="todos">Todos (<span data-cnt="todos">0</span>)</button>
+          <button class="pill" data-status="novo">Novos (<span data-cnt="novo">0</span>)</button>
+          <button class="pill" data-status="pago">Pagos (<span data-cnt="pago">0</span>)</button>
+          <button class="pill" data-status="separando">Separando (<span data-cnt="separando">0</span>)</button>
+          <button class="pill" data-status="enviado">Enviados (<span data-cnt="enviado">0</span>)</button>
+          <button class="pill" data-status="concluido">Concluídos (<span data-cnt="concluido">0</span>)</button>
+          <button class="pill" data-status="cancelado">Cancelados (<span data-cnt="cancelado">0</span>)</button>
+        </div>
+
+        <div class="toolbar-right">
+          <input type="text" id="searchInput" class="search-input" placeholder="Buscar por nome, #ESJ, WhatsApp ou item..." />
+          <button type="button" class="btn btn-outline btn-sm" id="exportCsvBtn">Exportar CSV</button>
+        </div>
+      </section>
+
+      <!-- Lista de Pedidos -->
+      <section class="orders-list" id="ordersList"></section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const API_BASE = "https://pagbank-emporio.danielbarbierianalista.workers.dev";
+    const TOKEN_KEY = "esj_admin_token_v1";
+
+    const STATUS_META = {
+      novo: { label: "Novo", cls: "st-novo" },
+      pago: { label: "Pago", cls: "st-pago" },
+      separando: { label: "Separando", cls: "st-separando" },
+      enviado: { label: "Enviado / Saiu p/ entrega", cls: "st-enviado" },
+      concluido: { label: "Concluído", cls: "st-concluido" },
+      cancelado: { label: "Cancelado", cls: "st-cancelado" }
+    };
+
+    let allOrders = [];
+    let currentFilter = "todos";
+    let currentSearch = "";
+    let autoRefreshTimer = null;
+
+    function formatBRL(cents) {
+      return (Number(cents || 0) / 100).toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+    }
+
+    function formatDateBR(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      return d.toLocaleString("pt-BR", {
+        timeZone: "America/Sao_Paulo",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function getToken() {
+      return localStorage.getItem(TOKEN_KEY) || "";
+    }
+
+    function setToken(t) {
+      if (t) localStorage.setItem(TOKEN_KEY, t);
+      else localStorage.removeItem(TOKEN_KEY);
+    }
+
+    function showLogin(errorText = "") {
+      clearInterval(autoRefreshTimer);
+      document.getElementById("adminApp").style.display = "none";
+      document.getElementById("loginView").style.display = "flex";
+      const errEl = document.getElementById("loginError");
+      if (errorText) {
+        errEl.textContent = errorText;
+        errEl.style.display = "block";
+      } else {
+        errEl.style.display = "none";
+      }
+    }
+
+    function showApp() {
+      document.getElementById("loginView").style.display = "none";
+      document.getElementById("adminApp").style.display = "block";
+      clearInterval(autoRefreshTimer);
+      autoRefreshTimer = setInterval(() => loadOrders(true), 30000);
+    }
+
+    async function loadOrders(silent = false) {
+      const token = getToken();
+      if (!token) {
+        showLogin();
+        return;
+      }
+      const refreshBtn = document.getElementById("refreshBtn");
+      if (!silent) {
+        refreshBtn.disabled = true;
+        refreshBtn.textContent = "Carregando...";
+      }
+
+      try {
+        const res = await fetch(`${API_BASE}/admin/orders?limit=300`, {
+          headers: { "Authorization": `Bearer ${token}` }
+        });
+        const data = await res.json().catch(() => ({}));
+
+        if (res.status === 401) {
+          setToken("");
+          showLogin(data.error || "Sessão expirada. Digite sua senha novamente.");
+          return;
+        }
+
+        if (!res.ok) {
+          showToast(data.error || "Erro ao carregar pedidos.");
+          return;
+        }
+
+        allOrders = Array.isArray(data.orders) ? data.orders : [];
+        renderStats(data.stats || {});
+        renderOrders();
+
+        const nowTime = new Date().toLocaleTimeString("pt-BR", {
+          timeZone: "America/Sao_Paulo",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        });
+        document.getElementById("lastSyncLabel").innerHTML = `<span class="live-dot"></span> Atualizado às ${nowTime}`;
+      } catch (e) {
+        if (!silent) showToast("Sem conexão com o servidor. Tente novamente.");
+      } finally {
+        refreshBtn.disabled = false;
+        refreshBtn.textContent = "Atualizar";
+      }
+    }
+
+    function renderStats(stats) {
+      document.getElementById("kpiPending").textContent = stats.pending_count ?? 0;
+      document.getElementById("kpiTodayOrders").textContent = stats.today_orders ?? 0;
+      document.getElementById("kpiTodayRevenue").textContent = formatBRL(stats.today_revenue_cents ?? 0);
+      document.getElementById("kpiTotal").textContent = stats.total_orders ?? allOrders.length;
+
+      const counts = stats.counts_by_status || {};
+      const setCnt = (k, v) => {
+        const el = document.querySelector(`[data-cnt="${k}"]`);
+        if (el) el.textContent = v;
+      };
+      setCnt("todos", stats.total_orders ?? allOrders.length);
+      for (const k of ["novo", "pago", "separando", "enviado", "concluido", "cancelado"]) {
+        setCnt(k, counts[k] ?? 0);
+      }
+    }
+
+    function buildWhatsAppCustomerLink(order) {
+      const digits = String(order.customer_phone || "").replace(/\D/g, "");
+      if (digits.length < 10) return "";
+      const phone = digits.startsWith("55") ? digits : "55" + digits;
+      const firstName = String(order.customer_name || "Cliente").trim().split(/\s+/)[0];
+      let msg = `Olá ${firstName}! Aqui é do Empório São Joaquim sobre o seu pedido #${order.id} (${formatBRL(order.total_cents)}).`;
+      if (order.status === "pago") {
+        msg = `Olá ${firstName}! Confirmamos o pagamento do seu pedido #${order.id} no Empório São Joaquim. Já vamos separar seus produtos! 🌿`;
+      } else if (order.status === "separando") {
+        msg = `Olá ${firstName}! Seu pedido #${order.id} no Empório São Joaquim já está sendo separado e embalado fresquinho na hora! 🌿`;
+      } else if (order.status === "enviado") {
+        const extra = order.notes ? ` (${order.notes})` : "";
+        msg = `Olá ${firstName}! Seu pedido #${order.id} do Empório São Joaquim já saiu para entrega / foi postado!${extra} 📦🌿`;
+      } else if (order.status === "concluido") {
+        msg = `Olá ${firstName}! Obrigada por comprar no Empório São Joaquim (pedido #${order.id}). Qualquer coisa estamos à disposição! 🌿`;
+      }
+      return `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function renderOrders() {
+      const container = document.getElementById("ordersList");
+      const q = currentSearch.trim().toLowerCase();
+
+      const visible = allOrders.filter((o) => {
+        if (currentFilter !== "todos" && o.status !== currentFilter) return false;
+        if (q) {
+          const hay = `${o.id} ${o.customer_name} ${o.customer_phone} ${o.shipping_address} ${o.shipping_label} ${o.notes} ${o.items_json}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!visible.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3>Nenhum pedido encontrado</h3>
+            <p>${allOrders.length ? "Tente mudar o filtro ou limpar a busca acima." : "Assim que um cliente finalizar um pedido na loja, ele aparecerá aqui automaticamente."}</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = visible.map((o) => {
+        const st = STATUS_META[o.status] || { label: o.status, cls: "st-novo" };
+        const items = Array.isArray(o.items) ? o.items : [];
+        const waLink = buildWhatsAppCustomerLink(o);
+        const pgBadge = o.pagbank_status === "PAID"
+          ? `<span style="color:var(--success); font-weight:700;">• PagBank: PAGO</span>`
+          : (o.pagbank_checkout_url
+              ? `<a href="${escapeHtml(o.pagbank_checkout_url)}" target="_blank" rel="noopener" style="color:var(--blue); font-weight:700; text-decoration:underline;">Abrir link PagBank</a>`
+              : `<span style="color:var(--muted);">• Link via WhatsApp</span>`);
+
+        const itemsHtml = items.map((it) => `
+          <div class="pick-row">
+            <div class="pick-main">
+              <span class="qty-tag">${it.qty}x</span>
+              ${it.code ? `<span class="code-tag">Cód. #${escapeHtml(it.code)}</span>` : ""}
+              <strong>${escapeHtml(it.name)}</strong>
+              <span style="color:var(--muted);">(${escapeHtml(it.weightLabel || "Unidade")})</span>
+            </div>
+            <strong>${formatBRL(it.line_total_cents)}</strong>
+          </div>
+        `).join("");
+
+        return `
+          <article class="order-card" data-id="${escapeHtml(o.id)}">
+            <div class="order-head">
+              <div class="order-id-wrap">
+                <span class="order-id">#${escapeHtml(o.id)}</span>
+                <span class="status-badge ${st.cls}">${escapeHtml(st.label)}</span>
+                <span class="order-date">${formatDateBR(o.created_at)}</span>
+              </div>
+              <div class="order-total-pill">${formatBRL(o.total_cents)}</div>
+            </div>
+
+            <div class="order-body">
+              <div class="info-box">
+                <h4>Cliente & Entrega</h4>
+                <div class="info-line"><strong>Cliente:</strong> ${escapeHtml(o.customer_name)}</div>
+                <div class="info-line"><strong>WhatsApp:</strong> ${escapeHtml(o.customer_phone || "Não informado")}</div>
+                <div class="info-line"><strong>Entrega:</strong> ${escapeHtml(o.shipping_label)} (${o.shipping_cost_cents ? formatBRL(o.shipping_cost_cents) : "Grátis"})</div>
+                ${o.shipping_address ? `<div class="info-line"><strong>Endereço:</strong> ${escapeHtml(o.shipping_address)}</div>` : (o.shipping_cep ? `<div class="info-line"><strong>CEP:</strong> ${escapeHtml(o.shipping_cep)}</div>` : "")}
+                <div class="info-line"><strong>Pagamento:</strong> ${escapeHtml(o.payment_method)} ${pgBadge}</div>
+              </div>
+
+              <div class="items-box">
+                <h4>
+                  <span>Lista de Separação (${items.length} ${items.length === 1 ? "item" : "itens"})</span>
+                  ${o.coupon ? `<span style="color:var(--success);">Cupom: ${escapeHtml(o.coupon)}</span>` : ""}
+                </h4>
+                ${itemsHtml || '<div style="color:var(--muted); font-size:0.84rem;">Sem itens detalhados.</div>'}
+                <div class="totals-mini">
+                  <span>Subtotal: <strong>${formatBRL(o.subtotal_cents)}</strong></span>
+                  ${o.discount_cents > 0 ? `<span style="color:var(--success);">Desconto: <strong>-${formatBRL(o.discount_cents)}</strong></span>` : ""}
+                  <span>Frete: <strong>${o.shipping_cost_cents ? formatBRL(o.shipping_cost_cents) : "Grátis"}</strong></span>
+                  <span style="color:var(--forest);">Total: <strong>${formatBRL(o.total_cents)}</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="order-foot">
+              <div class="actions-row">
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <label style="font-size:0.8rem; font-weight:700; color:var(--muted);">Status:</label>
+                  <select class="status-select" onchange="updateOrderStatus('${escapeHtml(o.id)}', this.value)">
+                    ${Object.entries(STATUS_META).map(([k, m]) =>
+                      `<option value="${k}" ${o.status === k ? "selected" : ""}>${m.label}</option>`
+                    ).join("")}
+                  </select>
+                </div>
+
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  ${waLink ? `<a href="${waLink}" target="_blank" rel="noopener" class="btn btn-wa btn-sm">WhatsApp Cliente</a>` : ""}
+                  <button type="button" class="btn btn-outline btn-sm" onclick="copyOrderSummary('${escapeHtml(o.id)}')">Copiar Resumo</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="printOrder('${escapeHtml(o.id)}')">Imprimir Comanda</button>
+                  <button type="button" class="btn btn-danger-ghost btn-sm" onclick="deleteOrder('${escapeHtml(o.id)}')">Excluir</button>
+                </div>
+              </div>
+
+              <div class="notes-row">
+                <input type="text" class="notes-input" id="note-${escapeHtml(o.id)}" value="${escapeHtml(o.notes || "")}" placeholder="Observação interna (ex.: código de rastreio Correios, horário de entrega...)" />
+                <button type="button" class="btn btn-primary btn-sm" onclick="saveOrderNote('${escapeHtml(o.id)}')">Salvar Obs.</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    window.updateOrderStatus = async function(id, status) {
+      const token = getToken();
+      try {
+        const res = await fetch(`${API_BASE}/admin/orders/${encodeURIComponent(id)}`, {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
+          },
+          body: JSON.stringify({ status })
+        });
+        if (res.status === 401) { setToken(""); showLogin("Sessão expirada."); return; }
+        if (!res.ok) { showToast("Erro ao atualizar status."); return; }
+        showToast(`Pedido #${id} atualizado para "${STATUS_META[status]?.label || status}".`);
+        await loadOrders(true);
+      } catch {
+        showToast("Erro de rede ao salvar status.");
+      }
+    };
+
+    window.saveOrderNote = async function(id) {
+      const input = document.getElementById(`note-${id}`);
+      if (!input) return;
+      const token = getToken();
+      try {
+        const res = await fetch(`${API_BASE}/admin/orders/${encodeURIComponent(id)}`, {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
+          },
+          body: JSON.stringify({ notes: input.value.trim() })
+        });
+        if (res.status === 401) { setToken(""); showLogin("Sessão expirada."); return; }
+        if (!res.ok) { showToast("Erro ao salvar observação."); return; }
+        showToast(`Observação do pedido #${id} salva!`);
+        await loadOrders(true);
+      } catch {
+        showToast("Erro de rede ao salvar observação.");
+      }
+    };
+
+    window.deleteOrder = async function(id) {
+      if (!confirm(`Tem certeza que deseja excluir o pedido #${id}? Essa ação não pode ser desfeita.`)) return;
+      const token = getToken();
+      try {
+        const res = await fetch(`${API_BASE}/admin/orders/${encodeURIComponent(id)}`, {
+          method: "DELETE",
+          headers: { "Authorization": `Bearer ${token}` }
+        });
+        if (res.status === 401) { setToken(""); showLogin("Sessão expirada."); return; }
+        if (!res.ok) { showToast("Erro ao excluir pedido."); return; }
+        showToast(`Pedido #${id} excluído.`);
+        await loadOrders(true);
+      } catch {
+        showToast("Erro de rede ao excluir.");
+      }
+    };
+
+    window.copyOrderSummary = function(id) {
+      const o = allOrders.find(x => x.id === id);
+      if (!o) return;
+      const text = o.summary_text || [
+        `PEDIDO #${o.id} — EMPÓRIO SÃO JOAQUIM`,
+        `Cliente: ${o.customer_name} | WhatsApp: ${o.customer_phone}`,
+        `Entrega: ${o.shipping_label} | Endereço: ${o.shipping_address || o.shipping_cep || "-"}`,
+        `Itens:`,
+        ...(o.items || []).map(i => `• ${i.qty}x ${i.name} (${i.weightLabel})${i.code ? ` [Cód. #${i.code}]` : ""} — ${formatBRL(i.line_total_cents)}`),
+        `TOTAL: ${formatBRL(o.total_cents)}`
+      ].join("\n");
+      navigator.clipboard.writeText(text).then(() => showToast(`Resumo do pedido #${id} copiado!`));
+    };
+
+    window.printOrder = function(id) {
+      const o = allOrders.find(x => x.id === id);
+      if (!o) return;
+      const itemsRows = (o.items || []).map(i => `
+        <tr>
+          <td style="padding:5px 0; border-bottom:1px dashed #ccc;"><strong>${i.qty}x</strong> ${escapeHtml(i.name)} (${escapeHtml(i.weightLabel)}) ${i.code ? `<strong>[#${escapeHtml(i.code)}]</strong>` : ""}</td>
+          <td style="padding:5px 0; border-bottom:1px dashed #ccc; text-align:right;">${formatBRL(i.line_total_cents)}</td>
+        </tr>
+      `).join("");
+
+      const w = window.open("", "_blank", "width=460,height=680");
+      w.document.write(`
+        <!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Comanda #${escapeHtml(o.id)}</title>
+        <style>body{font-family:Arial,sans-serif;padding:18px;color:#111;max-width:420px;margin:0 auto;} h2{margin:0 0 4px;} p{margin:4px 0;font-size:13px;} table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px;} .tot{font-size:16px;font-weight:bold;text-align:right;margin-top:8px;}</style>
+        </head><body>
+          <h2>EMPÓRIO SÃO JOAQUIM</h2>
+          <p><strong>Pedido #${escapeHtml(o.id)}</strong> • ${formatDateBR(o.created_at)}</p>
+          <hr>
+          <p><strong>Cliente:</strong> ${escapeHtml(o.customer_name)}</p>
+          <p><strong>WhatsApp:</strong> ${escapeHtml(o.customer_phone)}</p>
+          <p><strong>Entrega:</strong> ${escapeHtml(o.shipping_label)}</p>
+          ${o.shipping_address ? `<p><strong>Endereço:</strong> ${escapeHtml(o.shipping_address)}</p>` : ""}
+          <p><strong>Pagamento:</strong> ${escapeHtml(o.payment_method)}</p>
+          ${o.notes ? `<p><strong>Obs.:</strong> ${escapeHtml(o.notes)}</p>` : ""}
+          <hr>
+          <table>${itemsRows}</table>
+          <p style="text-align:right;">Subtotal: ${formatBRL(o.subtotal_cents)}</p>
+          ${o.discount_cents > 0 ? `<p style="text-align:right;">Desconto (${escapeHtml(o.coupon)}): -${formatBRL(o.discount_cents)}</p>` : ""}
+          <p style="text-align:right;">Frete: ${o.shipping_cost_cents ? formatBRL(o.shipping_cost_cents) : "Grátis"}</p>
+          <div class="tot">TOTAL: ${formatBRL(o.total_cents)}</div>
+          <script>window.onload=function(){window.print();};<\/script>
+        </body></html>
+      `);
+      w.document.close();
+    };
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      if (!allOrders.length) { showToast("Não há pedidos para exportar."); return; }
+      const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const header = ["Pedido", "Data", "Status", "Cliente", "WhatsApp", "Entrega", "Endereco", "Pagamento", "Cupom", "Subtotal", "Desconto", "Frete", "Total", "Itens", "Observacoes"];
+      const lines = [header.join(";")];
+      for (const o of allOrders) {
+        const itensTxt = (o.items || []).map(i => `${i.qty}x ${i.name} (${i.weightLabel})${i.code ? " #" + i.code : ""}`).join(" | ");
+        lines.push([
+          o.id, formatDateBR(o.created_at), STATUS_META[o.status]?.label || o.status,
+          o.customer_name, o.customer_phone, o.shipping_label, o.shipping_address || o.shipping_cep,
+          o.payment_method, o.coupon,
+          (o.subtotal_cents / 100).toFixed(2).replace(".", ","),
+          (o.discount_cents / 100).toFixed(2).replace(".", ","),
+          (o.shipping_cost_cents / 100).toFixed(2).replace(".", ","),
+          (o.total_cents / 100).toFixed(2).replace(".", ","),
+          itensTxt, o.notes
+        ].map(esc).join(";"));
+      }
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `pedidos-emporio-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    // Login submit
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("loginBtn");
+      const errEl = document.getElementById("loginError");
+      const password = document.getElementById("adminPasswordInput").value;
+      errEl.style.display = "none";
+      btn.disabled = true;
+      btn.textContent = "Verificando...";
+
+      try {
+        const res = await fetch(`${API_BASE}/admin/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.token) {
+          errEl.textContent = data.error || "Senha incorreta.";
+          errEl.style.display = "block";
+          return;
+        }
+        setToken(data.token);
+        document.getElementById("adminPasswordInput").value = "";
+        showApp();
+        await loadOrders();
+      } catch {
+        errEl.textContent = "Não foi possível conectar ao servidor. Tente novamente.";
+        errEl.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Entrar no Painel";
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      setToken("");
+      allOrders = [];
+      showLogin();
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", () => loadOrders(false));
+
+    document.getElementById("statusFilters").addEventListener("click", (e) => {
+      const btn = e.target.closest(".pill");
+      if (!btn) return;
+      document.querySelectorAll("#statusFilters .pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      currentFilter = btn.dataset.status;
+      renderOrders();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      currentSearch = e.target.value;
+      renderOrders();
+    });
+
+    // Boot
+    if (getToken()) {
+      showApp();
+      loadOrders();
+    } else {
+      showLogin();
+    }
+  </script>
+</body>
+</html>
