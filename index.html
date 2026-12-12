@@ -584,30 +584,83 @@
       background: var(--cream);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 12px;
+      padding: 0;
+      overflow: hidden;
       text-align: center;
-      transition: transform 0.2s;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
 
     .mini-jar:hover {
-      transform: translateY(-3px);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--forest-light);
     }
 
-    .mini-jar canvas {
-      width: 78px;
-      height: 78px;
+    .mini-jar-media {
+      position: relative;
+      width: 100%;
+      height: 126px;
+      background: radial-gradient(circle at center, #FFFDF9 0%, #EFE6D8 100%);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mini-jar-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       display: block;
-      margin: 0 auto 8px;
+      transition: transform 0.35s ease;
+    }
+
+    .mini-jar-media.is-pack img {
+      object-fit: contain;
+      padding: 6px;
+    }
+
+    .mini-jar:hover .mini-jar-media img {
+      transform: scale(1.06);
+    }
+
+    .mini-jar-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(27, 59, 43, 0.88);
+      color: #F7E8C8;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .mini-jar-tag.promo {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .mini-jar-info {
+      padding: 10px 10px 12px;
     }
 
     .mini-jar h4 {
       font-size: 0.86rem;
+      line-height: 1.25;
       color: var(--forest);
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
     .mini-jar p {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--terracotta);
     }
@@ -5597,21 +5650,51 @@
       ctx.restore();
     }
 
+    function jumpToFeatured(query) {
+      activeCategory = "todos";
+      searchQuery = query;
+      const searchEl = document.getElementById("searchInput");
+      if (searchEl) searchEl.value = query;
+      document.querySelectorAll("#categoryFilters .pill").forEach(b => {
+        b.classList.toggle("active", b.dataset.cat === "todos");
+      });
+      renderProducts();
+      const catEl = document.getElementById("catalogo");
+      if (catEl) catEl.scrollIntoView({ behavior: "smooth" });
+    }
+    window.jumpToFeatured = jumpToFeatured;
+
     function renderHeroShowcase() {
       const container = document.getElementById("heroShowcase");
-      const featuredIds = ["farinha-chia", "chimichurri-premium", "paprica-doce-defumada", "lemon-pepper-tradicional"];
-      const featured = featuredIds.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
-      container.innerHTML = featured.map(p => `
-        <div class="mini-jar">
-          <canvas width="140" height="140" data-bowl="${p.bowlStyle}"></canvas>
-          <h4>${p.name.split(" (")[0]}</h4>
-          <p>${formatBRL(p.price100g)} <span style="font-weight:400; color:var(--muted);">/ 100g</span></p>
-        </div>
-      `).join("");
+      const featuredSpecs = [
+        { id: "semente-chia", tag: "Granel", pack: false },
+        { id: "chimichurri-premium", tag: "Tempero", pack: false },
+        { id: "doce-leite-tradicional-duas-irmas", tag: "Artesanal", pack: true },
+        { id: "mel-puro-abv-1kg", tag: "Oferta", pack: true }
+      ];
+      const featured = featuredSpecs
+        .map(spec => ({ spec, p: PRODUCTS.find(x => x.id === spec.id) }))
+        .filter(item => Boolean(item.p));
 
-      container.querySelectorAll("canvas[data-bowl]").forEach(c => {
-        drawArtisanalBowl(c, c.dataset.bowl);
-      });
+      container.innerHTML = featured.map(({ spec, p }) => {
+        const isUnit = p.type === "unit";
+        const price = isUnit ? p.unitPrice : p.price100g;
+        const unitSuffix = isUnit ? p.unitLabel : "100g";
+        const shortName = p.name.split(" (")[0];
+        const safeQuery = shortName.replace(/'/g, "\\'");
+        return `
+          <div class="mini-jar" onclick="jumpToFeatured('${safeQuery}')" title="Ver ${shortName} no catálogo">
+            <div class="mini-jar-media ${spec.pack ? "is-pack" : ""}">
+              <span class="mini-jar-tag ${p.promo ? "promo" : ""}">${p.promo ? "Oferta" : spec.tag}</span>
+              <img src="${p.image}" alt="${shortName}" loading="eager" />
+            </div>
+            <div class="mini-jar-info">
+              <h4>${shortName}</h4>
+              <p>${formatBRL(price)} <span style="font-weight:400; color:var(--muted); font-size:0.74rem;">/ ${unitSuffix}</span></p>
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
     function renderProducts() {
