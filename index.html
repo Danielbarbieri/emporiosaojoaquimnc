@@ -13,6 +13,7 @@
   <link rel="apple-touch-icon" sizes="192x192" href="imagens/favicon.png" />
   <link rel="canonical" href="https://emporiosaojoaquim.com.br/" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="https://assets.pagseguro.com.br/checkout-sdk-js/rc/dist/browser/pagseguro.min.js" defer></script>
 
   <!-- Open Graph / WhatsApp / Instagram -->
   <meta property="og:type" content="website" />
@@ -1350,6 +1351,60 @@
       display: block;
     }
 
+    .card-form-box {
+      margin-top: 10px;
+      padding: 12px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: none;
+    }
+
+    .card-form-box.open {
+      display: block;
+    }
+
+    .card-form-box .card-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .card-form-box .card-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1fr;
+      gap: 8px;
+    }
+
+    .homologation-log-box {
+      display: none;
+      margin-top: 14px;
+      padding: 12px;
+      background: #F6F7F9;
+      border: 1px dashed #B5C2BA;
+      border-radius: 10px;
+      text-align: left;
+    }
+
+    .homologation-log-box.open {
+      display: block;
+    }
+
+    .homologation-log-pre {
+      background: #12291E;
+      color: #E7F3EC;
+      padding: 10px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.7rem;
+      line-height: 1.4;
+      max-height: 160px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 8px 0 10px;
+    }
+
     .pix-qr-panel {
       display: none;
       margin-top: 14px;
@@ -1948,7 +2003,11 @@
         <h4>🔒 Dados & Pagamento Seguro (PagSeguro)</h4>
         <div style="display:grid; gap:8px; margin-bottom:10px;">
           <input type="text" id="custName" class="input-field" placeholder="Seu nome completo *" />
-          <input type="tel" id="custPhone" class="input-field" placeholder="Seu WhatsApp com DDD *" />
+          <input type="email" id="custEmail" class="input-field" placeholder="Seu e-mail *" autocomplete="email" />
+          <div class="input-row" style="margin-bottom:0;">
+            <input type="text" id="custTaxId" class="input-field" placeholder="CPF ou CNPJ *" inputmode="numeric" maxlength="18" />
+            <input type="tel" id="custPhone" class="input-field" placeholder="WhatsApp com DDD *" autocomplete="tel" />
+          </div>
           <input type="text" id="custStreet" class="input-field" placeholder="Rua / Avenida (preenchido pelo CEP)" />
           <div class="input-row" style="margin-bottom:0;">
             <input type="text" id="custNumber" class="input-field" placeholder="Número *" style="max-width:110px;" />
@@ -1958,10 +2017,35 @@
 
         <label style="font-size:0.8rem; font-weight:600; color:var(--muted);">Forma de pagamento:</label>
         <div class="payment-methods" id="paymentTabs">
-          <button type="button" class="pay-tab active" data-method="Pix Direto">⚡ Pix Direto (QR)</button>
+          <button type="button" class="pay-tab active" data-method="PIX">⚡ Pix (PagBank)</button>
+          <button type="button" class="pay-tab" data-method="CREDIT_CARD">💳 Cartão de Crédito</button>
+          <button type="button" class="pay-tab" data-method="BOLETO">📄 Boleto Bancário</button>
           <button type="button" class="pay-tab" id="payOnDeliveryTab" data-method="Pagamento na Entrega">🤝 Na Entrega / Retirada</button>
-          <button type="button" class="pay-tab" data-method="Cartão de Crédito (PagSeguro)">💳 Cartão (PagBank)</button>
-          <button type="button" class="pay-tab" data-method="Boleto / Link PagSeguro">📄 Boleto (PagBank)</button>
+        </div>
+
+        <div class="card-form-box" id="cardFormBox">
+          <div style="font-size:0.78rem; font-weight:700; color:var(--forest); margin-bottom:8px;">
+            🔒 Dados do Cartão (criptografado via SDK PagBank)
+          </div>
+          <div style="display:grid; gap:8px;">
+            <input type="text" id="cardHolderName" class="input-field" style="background:#fff;" placeholder="Nome impresso no cartão *" autocomplete="cc-name" />
+            <input type="text" id="cardHolderTaxId" class="input-field" style="background:#fff;" placeholder="CPF do titular (opcional — usa o CPF acima)" inputmode="numeric" maxlength="18" />
+            <input type="text" id="cardNumber" class="input-field" style="background:#fff;" placeholder="Número do cartão *" inputmode="numeric" maxlength="19" autocomplete="cc-number" />
+            <div class="card-grid-3">
+              <input type="text" id="cardExpMonth" class="input-field" style="background:#fff;" placeholder="Mês (MM) *" inputmode="numeric" maxlength="2" autocomplete="cc-exp-month" />
+              <input type="text" id="cardExpYear" class="input-field" style="background:#fff;" placeholder="Ano (AAAA) *" inputmode="numeric" maxlength="4" autocomplete="cc-exp-year" />
+              <input type="text" id="cardCvv" class="input-field" style="background:#fff;" placeholder="CVV *" inputmode="numeric" maxlength="4" autocomplete="cc-csc" />
+            </div>
+            <select id="cardInstallments" class="input-field" style="background:#fff;">
+              <option value="1">1x sem juros</option>
+              <option value="2">2x no cartão</option>
+              <option value="3">3x no cartão</option>
+              <option value="4">4x no cartão</option>
+              <option value="5">5x no cartão</option>
+              <option value="6">6x no cartão</option>
+            </select>
+          </div>
+          <small id="cardFormError" style="display:none; margin-top:6px; color:var(--danger); font-size:0.76rem; font-weight:600;"></small>
         </div>
 
         <div class="delivery-sub-box" id="deliverySubOptions">
@@ -2013,7 +2097,7 @@
       </p>
 
       <div id="pixQrPanel" class="pix-qr-panel">
-        <div style="font-size:0.8rem; font-weight:700; color:var(--success); text-transform:uppercase; letter-spacing:0.04em;">⚡ Pix Direto — Taxa Zero</div>
+        <div id="pixPanelBadge" style="font-size:0.8rem; font-weight:700; color:var(--success); text-transform:uppercase; letter-spacing:0.04em;">⚡ Pix Oficial PagBank</div>
         <div style="font-size:1.25rem; font-weight:800; color:var(--forest); margin-top:4px;" id="pixAmountLabel">R$ 0,00</div>
         <div class="pix-qr-frame" id="pixQrContainer"></div>
         <div style="font-size:0.78rem; color:var(--muted);" id="pixKeyInfo"></div>
@@ -2026,7 +2110,17 @@
         </p>
       </div>
 
-      <div id="apiPaymentBox" style="display:none; margin-top:12px; padding:12px; background:#E8F5EE; border-radius:10px; font-size:0.86rem;"></div>
+      <div id="apiPaymentBox" style="display:none; margin-top:12px; padding:14px; background:#E8F5EE; border:1px solid #C3E3D0; border-radius:12px; font-size:0.86rem;"></div>
+
+      <div id="homologationLogBox" class="homologation-log-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <strong style="font-size:0.78rem; color:var(--forest);">🧪 Log de Homologação (Sandbox)</strong>
+          <button type="button" id="copyHomologationLogBtn" class="btn-small" style="padding:6px 10px; font-size:0.74rem;">
+            Copiar Log para Homologação
+          </button>
+        </div>
+        <pre id="homologationLogText" class="homologation-log-pre"></pre>
+      </div>
 
       <div class="order-summary-box" id="orderSummaryText"></div>
 
@@ -2104,7 +2198,7 @@
         merchantName: "EMPORIO SAO JOAQUIM",
         merchantCity: "SANTOS"
       },
-      pagbankWorkerUrl: "https://pagbank-emporio.danielbarbierianalista.workers.dev/create-order", // Worker PagBank em produção
+      pagbankWorkerUrl: "https://pagbank-emporio.danielbarbierianalista.workers.dev", // URL base do Cloudflare Worker PagBank (sem barra no final)
       pagbankDirectLink: "" // Opcional: link geral de pagamento PagBank se desejar redirecionar
     };
 
@@ -5390,8 +5484,9 @@
     let shippingOptions = [];
     let selectedShipping = null;
     let resolvedAddress = null;
-    let selectedPaymentMethod = "Pix Direto";
+    let selectedPaymentMethod = "PIX";
     let currentPixPayload = "";
+    let currentHomologationLog = "";
     const LOCAL_SHIPPING_IDS = ["retirada", "local-santos", "baixada"];
 
     // Gerador oficial de Pix BR Code (EMVCo / Banco Central + CRC16-CCITT)
@@ -5477,9 +5572,37 @@
       container.appendChild(img);
     }
 
+    function formatTaxIdInput(raw) {
+      const d = String(raw || "").replace(/\D/g, "").slice(0, 14);
+      if (d.length <= 11) {
+        return d
+          .replace(/(\d{3})(\d)/, "$1.$2")
+          .replace(/(\d{3})(\d)/, "$1.$2")
+          .replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+      }
+      return d
+        .replace(/^(\d{2})(\d)/, "$1.$2")
+        .replace(/^(\d{2})\.(\d{3})(\d)/, "$1.$2.$3")
+        .replace(/\.(\d{3})(\d)/, ".$1/$2")
+        .replace(/(\d{4})(\d)/, "$1-$2");
+    }
+
+    function formatCardNumberInput(raw) {
+      return String(raw || "").replace(/\D/g, "").slice(0, 16).replace(/(\d{4})(?=\d)/g, "$1 ");
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     function updatePaymentAvailability() {
       const deliveryTab = document.getElementById("payOnDeliveryTab");
       const subBox = document.getElementById("deliverySubOptions");
+      const cardBox = document.getElementById("cardFormBox");
       const hint = document.getElementById("deliveryPayHint");
       const allowDelivery = !selectedShipping || LOCAL_SHIPPING_IDS.includes(selectedShipping.id);
 
@@ -5488,12 +5611,13 @@
         deliveryTab.setAttribute("aria-disabled", "true");
         hint.style.display = "block";
         if (selectedPaymentMethod === "Pagamento na Entrega") {
-          selectedPaymentMethod = "Pix Direto";
+          selectedPaymentMethod = "PIX";
           document.querySelectorAll(".pay-tab").forEach(t => {
-            t.classList.toggle("active", t.dataset.method === "Pix Direto");
+            t.classList.toggle("active", t.dataset.method === "PIX");
           });
           subBox.classList.remove("open");
-          showToast("Para Correios, selecionamos Pix Direto automaticamente.");
+          cardBox.classList.remove("open");
+          showToast("Para Correios, selecionamos Pix (PagBank) automaticamente.");
         }
       } else {
         deliveryTab.classList.remove("disabled");
@@ -6033,23 +6157,33 @@
       renderCart();
     };
 
-    // Finalize Order (Supports PagBank Worker API or Direct WhatsApp + PagBank Link)
+    // Finalize Order (Checkout Transparente PagBank: PIX, CREDIT_CARD, BOLETO + Pagamento na Entrega / Retirada)
     async function finalizeOrder() {
       if (!cart.length) {
         showToast("Adicione pelo menos 1 produto à sacola.");
         return;
       }
 
+      const finishBtn = document.getElementById("finishOrderBtn");
+      const cardErrEl = document.getElementById("cardFormError");
+      if (cardErrEl) { cardErrEl.style.display = "none"; cardErrEl.textContent = ""; }
+
       const name = document.getElementById("custName").value.trim();
+      const email = document.getElementById("custEmail").value.trim();
+      const taxIdRaw = document.getElementById("custTaxId").value.trim();
+      const taxIdDigits = taxIdRaw.replace(/\D/g, "");
       const phone = document.getElementById("custPhone").value.trim();
       const street = document.getElementById("custStreet").value.trim();
       const number = document.getElementById("custNumber").value.trim();
       const comp = document.getElementById("custComp").value.trim();
       const cep = document.getElementById("cepInput").value.trim();
 
+      const isDeliveryPay = selectedPaymentMethod === "Pagamento na Entrega";
+      const isPagBank = ["PIX", "CREDIT_CARD", "BOLETO"].includes(selectedPaymentMethod);
+
       if (!name || !phone) {
         showToast("Preencha seu nome e WhatsApp para continuar.");
-        document.getElementById("custName").focus();
+        document.getElementById(!name ? "custName" : "custPhone").focus();
         return;
       }
 
@@ -6059,18 +6193,127 @@
         return;
       }
 
-      if (selectedPaymentMethod === "Pagamento na Entrega" && !LOCAL_SHIPPING_IDS.includes(selectedShipping.id)) {
+      if (isDeliveryPay && !LOCAL_SHIPPING_IDS.includes(selectedShipping.id)) {
         showToast("Pagamento na entrega só está disponível para Retirada, Santos ou Baixada Santista.");
         return;
       }
 
+      if (isPagBank) {
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showToast("Informe um e-mail válido para pagamento via PagBank.");
+          document.getElementById("custEmail").focus();
+          return;
+        }
+        if (taxIdDigits.length !== 11 && taxIdDigits.length !== 14) {
+          showToast("Informe um CPF (11 dígitos) ou CNPJ (14 dígitos) válido.");
+          document.getElementById("custTaxId").focus();
+          return;
+        }
+        if (phone.replace(/\D/g, "").length < 10) {
+          showToast("Informe seu WhatsApp/telefone com DDD.");
+          document.getElementById("custPhone").focus();
+          return;
+        }
+      }
+
       const { subtotal, discount, shippingCost, total } = getTotals();
       const orderId = "ESJ-" + Math.floor(100000 + Math.random() * 900000);
+      const workerBase = String(STORE_CONFIG.pagbankWorkerUrl || "").replace(/\/+$/, "");
+
+      let cardPayload = null;
+      let installments = 1;
+
+      if (selectedPaymentMethod === "CREDIT_CARD") {
+        const holderName = document.getElementById("cardHolderName").value.trim();
+        const holderTaxDigits = document.getElementById("cardHolderTaxId").value.replace(/\D/g, "") || taxIdDigits;
+        const cardNumber = document.getElementById("cardNumber").value.replace(/\D/g, "");
+        const expMonth = document.getElementById("cardExpMonth").value.replace(/\D/g, "").padStart(2, "0");
+        const expYear = document.getElementById("cardExpYear").value.replace(/\D/g, "");
+        const cvv = document.getElementById("cardCvv").value.replace(/\D/g, "");
+        installments = Math.max(1, Math.min(6, Number(document.getElementById("cardInstallments").value || 1)));
+
+        const showCardErr = (msg) => {
+          if (cardErrEl) {
+            cardErrEl.textContent = msg;
+            cardErrEl.style.display = "block";
+          }
+          showToast(msg);
+        };
+
+        if (!holderName) { showCardErr("Informe o nome impresso no cartão."); document.getElementById("cardHolderName").focus(); return; }
+        if (cardNumber.length < 13 || cardNumber.length > 19) { showCardErr("Número de cartão inválido."); document.getElementById("cardNumber").focus(); return; }
+        if (Number(expMonth) < 1 || Number(expMonth) > 12) { showCardErr("Mês de validade inválido (01 a 12)."); document.getElementById("cardExpMonth").focus(); return; }
+        if (expYear.length !== 4) { showCardErr("Ano de validade deve ter 4 dígitos (ex: 2030)."); document.getElementById("cardExpYear").focus(); return; }
+        if (cvv.length < 3 || cvv.length > 4) { showCardErr("CVV inválido (3 ou 4 dígitos)."); document.getElementById("cardCvv").focus(); return; }
+        if (typeof window.PagSeguro === "undefined" || typeof window.PagSeguro.encryptCard !== "function") {
+          showCardErr("SDK de segurança do PagBank ainda carregando. Aguarde 2 segundos e tente novamente.");
+          return;
+        }
+
+        const originalBtnText = finishBtn.textContent;
+        finishBtn.disabled = true;
+        finishBtn.textContent = "🔒 Criptografando cartão...";
+
+        try {
+          const pkResp = await fetch(`${workerBase}/public-key`);
+          const pkData = await pkResp.json().catch(() => ({}));
+          if (!pkResp.ok || !pkData.public_key) {
+            finishBtn.disabled = false;
+            finishBtn.textContent = originalBtnText;
+            showCardErr(pkData.error || "Não foi possível obter a chave pública do PagBank. Tente novamente.");
+            return;
+          }
+
+          const encrypted = window.PagSeguro.encryptCard({
+            publicKey: pkData.public_key,
+            holder: holderName,
+            number: cardNumber,
+            expMonth: expMonth,
+            expYear: expYear,
+            securityCode: cvv
+          });
+
+          if (encrypted.hasErrors || !encrypted.encryptedCard) {
+            const errMap = {
+              INVALID_NUMBER: "Número do cartão inválido.",
+              INVALID_SECURITY_CODE: "Código de segurança (CVV) inválido.",
+              INVALID_EXPIRATION_MONTH: "Mês de validade inválido.",
+              INVALID_EXPIRATION_YEAR: "Ano de validade inválido.",
+              INVALID_HOLDER: "Nome do titular inválido.",
+              INVALID_PUBLIC_KEY: "Chave pública do PagBank inválida."
+            };
+            const firstCode = encrypted.errors?.[0]?.code || "";
+            const friendly = errMap[firstCode] || "Verifique os dados do cartão e tente novamente.";
+            finishBtn.disabled = false;
+            finishBtn.textContent = originalBtnText;
+            showCardErr(friendly);
+            return;
+          }
+
+          cardPayload = {
+            card_encrypted: encrypted.encryptedCard,
+            card_holder: { name: holderName, tax_id: holderTaxDigits },
+            installments
+          };
+        } catch (err) {
+          finishBtn.disabled = false;
+          finishBtn.textContent = originalBtnText;
+          showCardErr("Erro de comunicação ao criptografar cartão. Tente novamente.");
+          return;
+        } finally {
+          finishBtn.disabled = false;
+          finishBtn.textContent = originalBtnText;
+        }
+      }
 
       let paymentDisplay = selectedPaymentMethod;
-      if (selectedPaymentMethod === "Pix Direto") {
-        paymentDisplay = "Pix Direto (QR Code — Chave E-mail)";
-      } else if (selectedPaymentMethod === "Pagamento na Entrega") {
+      if (selectedPaymentMethod === "PIX") {
+        paymentDisplay = "Pix (PagBank)";
+      } else if (selectedPaymentMethod === "CREDIT_CARD") {
+        paymentDisplay = `Cartão de Crédito ${installments}x (PagBank)`;
+      } else if (selectedPaymentMethod === "BOLETO") {
+        paymentDisplay = "Boleto Bancário (PagBank)";
+      } else if (isDeliveryPay) {
         const subMethod = document.getElementById("deliveryPaySelect").value;
         const changeVal = document.getElementById("cashChangeInput").value.trim();
         paymentDisplay = `Na Entrega / Retirada — ${subMethod}` + (subMethod === "Dinheiro" && changeVal ? ` (Troco para ${changeVal})` : "");
@@ -6080,15 +6323,16 @@
         `• ${i.qty}x ${i.name} (${i.weightLabel})${i.code ? ` [Cód. #${i.code}]` : ""} — ${formatBRL(i.unitPrice * i.qty)}`
       ).join("\n");
 
-      const cityUf = resolvedAddress ? `${resolvedAddress.localidade}/${resolvedAddress.uf}` : "";
+      const cityName = resolvedAddress?.localidade || "Santos";
+      const ufCode = resolvedAddress?.uf || "SP";
       const fullAddress = selectedShipping.id === "retirada"
         ? "Retirada no local (Santos/SP • CEP 11080-200)"
-        : `${street}, nº ${number || "S/N"} ${comp ? "- " + comp : ""} | CEP: ${cep} ${cityUf}`;
+        : `${street || "Avenida Nossa Senhora de Fátima"}, nº ${number || "S/N"} ${comp ? "- " + comp : ""} | CEP: ${cep || "11080-200"} ${cityName}/${ufCode}`;
 
       const summaryText =
 `🌿 *NOVO PEDIDO — EMPÓRIO SÃO JOAQUIM*
 *Pedido:* #${orderId}
-*Cliente:* ${name}
+*Cliente:* ${name}${email ? `\n*E-mail:* ${email}` : ""}
 *WhatsApp:* ${phone}
 
 *Itens:*
@@ -6108,40 +6352,24 @@ ${discount > 0 ? `*Desconto (EMPORIO10):* -${formatBRL(discount)}
       const pixPanel = document.getElementById("pixQrPanel");
       const apiBox = document.getElementById("apiPaymentBox");
       const modalSubtitle = document.getElementById("modalSubtitle");
+      const logBox = document.getElementById("homologationLogBox");
+      const logTextEl = document.getElementById("homologationLogText");
 
-      const isPixDireto = selectedPaymentMethod === "Pix Direto";
-      const isDeliveryPay = selectedPaymentMethod === "Pagamento na Entrega";
-
-      if (isPixDireto) {
-        currentPixPayload = generatePixPayload({
-          key: STORE_CONFIG.pix.key,
-          merchantName: STORE_CONFIG.pix.merchantName,
-          merchantCity: STORE_CONFIG.pix.merchantCity,
-          amount: total,
-          txid: orderId.replace(/[^A-Za-z0-9]/g, "")
-        });
-        document.getElementById("pixAmountLabel").textContent = formatBRL(total);
-        document.getElementById("pixKeyInfo").textContent = `Favorecido: ${STORE_CONFIG.storeName} • ${STORE_CONFIG.pix.keyLabel}`;
-        document.getElementById("pixPayloadText").textContent = currentPixPayload;
-        renderPixQrCode(currentPixPayload);
-        pixPanel.classList.add("open");
-        modalSubtitle.textContent = "Escaneie o QR Code Pix abaixo ou copie o código Copia e Cola. Depois, envie o resumo no WhatsApp da Cintia com o comprovante.";
-      } else {
-        currentPixPayload = "";
-        pixPanel.classList.remove("open");
-        modalSubtitle.textContent = isDeliveryPay
-          ? "Seu pedido foi registrado! Envie o resumo abaixo no WhatsApp da Cintia Costa para combinar a entrega ou retirada."
-          : "Confira o resumo abaixo para concluir o pagamento seguro no PagBank / PagSeguro e confirmar com a Cintia Costa.";
-      }
+      currentPixPayload = "";
+      currentHomologationLog = "";
+      pixPanel.classList.remove("open");
+      logBox.classList.remove("open");
+      logTextEl.textContent = "";
 
       closeDrawer();
       document.getElementById("orderModal").classList.add("open");
 
-      // Registra o pedido no Cloudflare Worker (salva no painel /admin.html; gera PagBank quando Cartão/Boleto)
-      if (STORE_CONFIG.pagbankWorkerUrl) {
-        if (isPixDireto || isDeliveryPay) {
-          apiBox.style.display = "none";
-          fetch(STORE_CONFIG.pagbankWorkerUrl, {
+      // Fluxo local: Na Entrega / Retirada (salva pedido no painel /admin.html via /create-order)
+      if (isDeliveryPay) {
+        apiBox.style.display = "none";
+        modalSubtitle.textContent = "Seu pedido foi registrado! Envie o resumo abaixo no WhatsApp da Cintia Costa para combinar a entrega ou retirada.";
+        if (workerBase) {
+          fetch(`${workerBase}/create-order`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
@@ -6156,40 +6384,193 @@ ${discount > 0 ? `*Desconto (EMPORIO10):* -${formatBRL(discount)}
               summary_text: summaryText
             })
           }).catch((e) => console.warn("Order register error:", e));
-        } else {
-          apiBox.style.display = "block";
-          apiBox.textContent = "⏳ Gerando link oficial de pagamento no PagBank / PagSeguro...";
-          try {
-            const resp = await fetch(STORE_CONFIG.pagbankWorkerUrl, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                reference_id: orderId,
-                customer: { name, phone },
-                items: cart,
-                shipping: { label: selectedShipping.label, cost: shippingCost, cep, address: fullAddress },
-                coupon: couponApplied ? "EMPORIO10" : null,
-                payment_method: paymentDisplay,
-                total_amount_cents: Math.round(total * 100),
-                summary_text: summaryText
-              })
-            });
-            const pgData = await resp.json().catch(() => ({}));
-            if (resp.ok && pgData.checkout_url) {
-              apiBox.innerHTML = `✅ <strong>Cobrança oficial PagBank gerada!</strong><br><a href="${pgData.checkout_url}" target="_blank" rel="noopener" class="btn-primary" style="display:inline-flex; margin-top:10px; width:100%; justify-content:center;">Pagar agora no PagBank (Cartão, Pix ou Boleto)</a>`;
-            } else if (resp.ok && pgData.qr_code_text) {
-              apiBox.innerHTML = `✅ <strong>Pix PagSeguro gerado!</strong> Código Copia e Cola:<br><code style="word-break:break-all; font-size:0.76rem;">${pgData.qr_code_text}</code>`;
-            } else {
-              console.warn("PagBank Worker response:", resp.status, pgData);
-              apiBox.textContent = "Não foi possível gerar o link automático agora. Envie o pedido no WhatsApp abaixo para receber o link seguro PagBank.";
-            }
-          } catch (e) {
-            console.warn("PagBank Worker network error:", e);
-            apiBox.textContent = "Finalize enviando o pedido no WhatsApp abaixo para receber o link seguro PagBank.";
-          }
         }
-      } else {
-        apiBox.style.display = "none";
+        return;
+      }
+
+      // Fluxo PagBank Checkout Transparente (PIX, CREDIT_CARD ou BOLETO)
+      modalSubtitle.textContent = "Processando seu pagamento diretamente pelo PagBank com segurança...";
+      apiBox.style.display = "block";
+      apiBox.style.background = "#E8F5EE";
+      apiBox.style.borderColor = "#C3E3D0";
+      apiBox.innerHTML = "⏳ Conectando com o PagBank para gerar sua cobrança...";
+
+      try {
+        const orderPayload = {
+          payment_type: selectedPaymentMethod,
+          reference_id: orderId,
+          total_cents: Math.round(total * 100),
+          coupon: couponApplied ? "EMPORIO10" : null,
+          customer: {
+            name,
+            email,
+            tax_id: taxIdDigits,
+            phone
+          },
+          items: cart,
+          shipping: {
+            label: selectedShipping.label,
+            cost: shippingCost,
+            full_address: fullAddress,
+            address: {
+              street: street || "Avenida Nossa Senhora de Fátima",
+              number: number || "100",
+              complement: comp || "Casa",
+              locality: resolvedAddress?.bairro || comp || "Nova Cintra",
+              city: cityName,
+              region_code: ufCode,
+              postal_code: (cep || "11080200").replace(/\D/g, "") || "11080200"
+            }
+          },
+          summary_text: summaryText
+        };
+
+        if (cardPayload) {
+          orderPayload.card_encrypted = cardPayload.card_encrypted;
+          orderPayload.card_holder = cardPayload.card_holder;
+          orderPayload.installments = cardPayload.installments;
+        }
+
+        const resp = await fetch(`${workerBase}/orders`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(orderPayload)
+        });
+        const pgData = await resp.json().catch(() => ({}));
+
+        // Exibe bloco discreto de Log de Homologação quando em ambiente Sandbox
+        if (pgData.homologation_log) {
+          currentHomologationLog = pgData.homologation_log;
+          logTextEl.textContent = pgData.homologation_log;
+          logBox.classList.add("open");
+        }
+
+        const order = pgData.order || {};
+
+        if (resp.ok && pgData.ok) {
+          if (selectedPaymentMethod === "PIX") {
+            const qr = Array.isArray(order.qr_codes) ? order.qr_codes[0] : null;
+            const qrText = qr?.text || "";
+            const qrPngLink = Array.isArray(qr?.links)
+              ? (qr.links.find((l) => l.rel === "QRCODE.PNG")?.href || "")
+              : "";
+
+            if (qrText) {
+              currentPixPayload = qrText;
+              document.getElementById("pixPanelBadge").textContent = pgData.env === "sandbox"
+                ? "⚡ Pix PagBank (Sandbox)"
+                : "⚡ Pix Oficial PagBank";
+              document.getElementById("pixAmountLabel").textContent = formatBRL(total);
+              document.getElementById("pixKeyInfo").textContent = `Pedido #${orderId} • ID Pix: ${qr?.id || "PagBank"}`;
+              document.getElementById("pixPayloadText").textContent = qrText;
+
+              const qrContainer = document.getElementById("pixQrContainer");
+              qrContainer.innerHTML = "";
+              if (qrPngLink) {
+                const img = document.createElement("img");
+                img.src = qrPngLink;
+                img.alt = "QR Code Pix PagBank";
+                img.onerror = () => renderPixQrCode(qrText);
+                qrContainer.appendChild(img);
+              } else {
+                renderPixQrCode(qrText);
+              }
+
+              pixPanel.classList.add("open");
+              apiBox.style.display = "none";
+              modalSubtitle.textContent = "QR Code Pix gerado pelo PagBank! Escaneie no app do seu banco ou copie o código Copia e Cola.";
+            } else {
+              apiBox.textContent = "Pedido registrado no PagBank. Envie o resumo no WhatsApp abaixo para acompanhamento.";
+            }
+          } else if (selectedPaymentMethod === "BOLETO") {
+            const charge = Array.isArray(order.charges) ? order.charges[0] : null;
+            const barcode = charge?.payment_method?.boleto?.formatted_barcode || charge?.payment_method?.boleto?.barcode || "";
+            const dueDate = charge?.payment_method?.boleto?.due_date || "";
+            const pdfLink = Array.isArray(charge?.links)
+              ? (charge.links.find((l) => l.rel === "PDF")?.href || "")
+              : "";
+
+            modalSubtitle.textContent = "Boleto Bancário gerado com sucesso pelo PagBank! Pague usando a linha digitável ou abra o PDF.";
+            apiBox.innerHTML = `
+              <div style="font-weight:700; color:var(--forest); margin-bottom:6px;">
+                📄 Boleto PagBank Gerado ${charge?.status ? `(${escapeHtml(charge.status)})` : ""}
+              </div>
+              ${dueDate ? `<div style="font-size:0.8rem; color:var(--muted); margin-bottom:6px;">Vencimento: <strong>${escapeHtml(dueDate)}</strong></div>` : ""}
+              ${barcode ? `
+                <div class="pix-code-box" style="margin:6px 0 8px;">${escapeHtml(barcode)}</div>
+                <button type="button" id="copyBoletoBarcodeBtn" class="btn-small" style="width:100%; margin-bottom:8px;">
+                  📋 Copiar Linha Digitável do Boleto
+                </button>
+              ` : ""}
+              ${pdfLink ? `
+                <a href="${escapeHtml(pdfLink)}" target="_blank" rel="noopener" class="btn-primary" style="display:inline-flex; width:100%; justify-content:center; padding:11px 16px;">
+                  Abrir Boleto em PDF
+                </a>
+              ` : ""}
+            `;
+            const copyBolBtn = document.getElementById("copyBoletoBarcodeBtn");
+            if (copyBolBtn && barcode) {
+              copyBolBtn.addEventListener("click", () => {
+                navigator.clipboard.writeText(barcode).then(() => showToast("Linha digitável do boleto copiada!"));
+              });
+            }
+          } else if (selectedPaymentMethod === "CREDIT_CARD") {
+            const charge = Array.isArray(order.charges) ? order.charges[0] : null;
+            const chargeStatus = String(charge?.status || "PROCESSANDO").toUpperCase();
+            const authCode = charge?.payment_response?.raw_data?.authorization_code || "";
+            const respCode = charge?.payment_response?.code || "";
+            const respMsg = charge?.payment_response?.message || "";
+            const isPaid = chargeStatus === "PAID" || chargeStatus === "AUTHORIZED";
+
+            const statusLabels = {
+              PAID: "Aprovado (PAID)",
+              AUTHORIZED: "Pré-autorizado (AUTHORIZED)",
+              IN_ANALYSIS: "Em análise (IN_ANALYSIS)",
+              WAITING: "Aguardando confirmação (WAITING)",
+              DECLINED: "Recusado pela operadora (DECLINED)",
+              CANCELED: "Cancelado (CANCELED)"
+            };
+            const friendlyStatus = statusLabels[chargeStatus] || chargeStatus;
+
+            if (!isPaid && (chargeStatus === "DECLINED" || chargeStatus === "CANCELED")) {
+              apiBox.style.background = "#FDEDEC";
+              apiBox.style.borderColor = "#F5B7B1";
+              modalSubtitle.textContent = "O pagamento no cartão não foi aprovado. Você pode tentar outro cartão ou pagar via Pix.";
+            } else {
+              modalSubtitle.textContent = "Pagamento com Cartão de Crédito processado pelo PagBank! Envie o resumo no WhatsApp da Cintia para agilizar a separação.";
+            }
+
+            apiBox.innerHTML = `
+              <div style="font-weight:700; color:${isPaid ? "var(--success)" : "var(--danger)"}; font-size:0.95rem; margin-bottom:6px;">
+                ${isPaid ? "✅" : "⚠️"} Cartão de Crédito: ${escapeHtml(friendlyStatus)}
+              </div>
+              <div style="font-size:0.82rem; color:var(--ink); display:grid; gap:3px;">
+                <div><strong>Pedido PagBank:</strong> ${escapeHtml(order.id || orderId)}</div>
+                ${authCode ? `<div><strong>Código de Autorização:</strong> <code>${escapeHtml(authCode)}</code></div>` : ""}
+                ${respCode || respMsg ? `<div><strong>Retorno PagBank:</strong> ${escapeHtml(respCode)}${respMsg ? ` — ${escapeHtml(respMsg)}` : ""}</div>` : ""}
+              </div>
+            `;
+          }
+        } else {
+          console.warn("PagBank /orders error:", resp.status, pgData);
+          const errDetail = pgData?.order?.error_messages?.[0]?.description
+            || pgData?.error
+            || "Não foi possível processar o pagamento agora.";
+          apiBox.style.background = "#FDEDEC";
+          apiBox.style.borderColor = "#F5B7B1";
+          modalSubtitle.textContent = "Houve uma recusa ou erro ao processar no PagBank. Confira o detalhe abaixo ou finalize pelo WhatsApp.";
+          apiBox.innerHTML = `
+            <strong style="color:var(--danger);">⚠️ Atenção:</strong> ${escapeHtml(errDetail)}
+            <div style="margin-top:6px; font-size:0.78rem; color:var(--muted);">
+              Você pode corrigir os dados e tentar novamente ou enviar o pedido no WhatsApp abaixo.
+            </div>
+          `;
+        }
+      } catch (e) {
+        console.warn("PagBank Worker network error:", e);
+        apiBox.style.background = "#FDEDEC";
+        apiBox.style.borderColor = "#F5B7B1";
+        apiBox.textContent = "Não foi possível conectar ao PagBank agora. Envie o pedido no WhatsApp abaixo para atendimento imediato.";
       }
     }
 
@@ -6246,6 +6627,30 @@ ${discount > 0 ? `*Desconto (EMPORIO10):* -${formatBRL(discount)}
 
     document.getElementById("calcShippingBtn").addEventListener("click", calculateShipping);
 
+    document.getElementById("custTaxId").addEventListener("input", (e) => {
+      e.target.value = formatTaxIdInput(e.target.value);
+    });
+
+    document.getElementById("cardHolderTaxId").addEventListener("input", (e) => {
+      e.target.value = formatTaxIdInput(e.target.value);
+    });
+
+    document.getElementById("cardNumber").addEventListener("input", (e) => {
+      e.target.value = formatCardNumberInput(e.target.value);
+    });
+
+    document.getElementById("cardExpMonth").addEventListener("input", (e) => {
+      e.target.value = e.target.value.replace(/\D/g, "").slice(0, 2);
+    });
+
+    document.getElementById("cardExpYear").addEventListener("input", (e) => {
+      e.target.value = e.target.value.replace(/\D/g, "").slice(0, 4);
+    });
+
+    document.getElementById("cardCvv").addEventListener("input", (e) => {
+      e.target.value = e.target.value.replace(/\D/g, "").slice(0, 4);
+    });
+
     document.getElementById("paymentTabs").addEventListener("click", (e) => {
       const tab = e.target.closest(".pay-tab");
       if (!tab) return;
@@ -6256,8 +6661,8 @@ ${discount > 0 ? `*Desconto (EMPORIO10):* -${formatBRL(discount)}
       document.querySelectorAll(".pay-tab").forEach(t => t.classList.remove("active"));
       tab.classList.add("active");
       selectedPaymentMethod = tab.dataset.method;
-      const subBox = document.getElementById("deliverySubOptions");
-      subBox.classList.toggle("open", selectedPaymentMethod === "Pagamento na Entrega");
+      document.getElementById("deliverySubOptions").classList.toggle("open", selectedPaymentMethod === "Pagamento na Entrega");
+      document.getElementById("cardFormBox").classList.toggle("open", selectedPaymentMethod === "CREDIT_CARD");
     });
 
     document.getElementById("deliveryPaySelect").addEventListener("change", (e) => {
@@ -6267,6 +6672,11 @@ ${discount > 0 ? `*Desconto (EMPORIO10):* -${formatBRL(discount)}
     document.getElementById("copyPixCodeBtn").addEventListener("click", () => {
       if (!currentPixPayload) return;
       navigator.clipboard.writeText(currentPixPayload).then(() => showToast("Código Pix Copia e Cola copiado!"));
+    });
+
+    document.getElementById("copyHomologationLogBtn").addEventListener("click", () => {
+      if (!currentHomologationLog) return;
+      navigator.clipboard.writeText(currentHomologationLog).then(() => showToast("Log de Homologação copiado!"));
     });
 
     document.getElementById("finishOrderBtn").addEventListener("click", finalizeOrder);
