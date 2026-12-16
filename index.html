@@ -6425,7 +6425,7 @@ ${discount > 0 ? `*Desconto (EMPORIO10):* -${formatBRL(discount)}
           summary_text: summaryText
         };
 
-        if (cardPayload) {
+        /* Nova estrutura PagBank v2: criar pedido com QR Code Pix (sandbox) */ if (selectedPaymentMethod === "PIX") { orderPayload.qr_codes = [{ amount: { value: Math.round(total * 100) }, expiration_date: new Date(Date.now() + 30 * 60 * 1000).toISOString(), arrangements: ["PAGBANK"] }]; } if (cardPayload) {
           orderPayload.card_encrypted = cardPayload.card_encrypted;
           orderPayload.card_holder = cardPayload.card_holder;
           orderPayload.installments = cardPayload.installments;
